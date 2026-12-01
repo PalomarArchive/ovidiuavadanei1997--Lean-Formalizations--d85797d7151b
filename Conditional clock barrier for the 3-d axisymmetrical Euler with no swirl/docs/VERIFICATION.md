@@ -6,15 +6,19 @@ verification tools and source hashes. It contains no compiled project artifacts.
 ## What each check establishes
 
 1. `python3 scripts/check_release.py` checks the exact file inventory, checksums,
-   production module headers, source-code fingerprints, import roots, pinned
+   all Lean module headers and line limits, source-code fingerprints, import roots, pinned
    dependencies, local documentation links and forbidden constructs/references.
    A checksum is a reproducibility check, not a proof of mathematical meaning.
 2. `python3 scripts/test_checks.py` tests nested comments, string literals,
    primed identifiers, significant token changes and checksum tampering.
 3. `python3 scripts/verify.py` checks dependency revisions, builds the production
-   library, elaborates exact public types and audits their axioms, then runs the
+   library and Solution, checks the nine isolated Challenge holes, elaborates exact
+   public types and complete defining equations and audits their axioms, then runs the
    full project kernel replay and compiled proof-path checks. It removes inherited
-   Lean search-path overrides from the subprocess environment.
+   Lean, Comparator and Git location overrides from the subprocess environment.
+4. `scripts/check_metadata.py`, with the pinned Python requirements installed,
+   parses metadata with duplicate-key rejection, validates the bundled v0.4 schema,
+   and checks the nine theorem/file/comparator mappings and proof conventions.
 
 The exact types in [Statements.lean](../verification/Statements.lean) are checked
 by applying the exported proofs. All eight source-facing definitions are present
@@ -27,7 +31,7 @@ statements and definitions. Tests alone cannot certify source interpretation.
 
 [Replay.lean](../verification/Replay.lean) loads each of the 405 production modules
 into a fresh environment containing its declared imports, obtains its actual
-compiled declaration bodies, and invokes `Lean.Environment.replay`. This rechecks
+compiled declaration bodies, and invokes `Lean.Kernel.Environment.replay`. This rechecks
 project declarations using Lean's kernel. Imports retain Lean's normal trust
 model; the entire upstream library is not independently replayed here. It is
 also not a second independently implemented kernel.
@@ -44,10 +48,10 @@ Mathlib's official compressed cache may be reused or downloaded; do not copy
 project `.olean` files or link another project's `.lake` directory. The shared
 installed Lean toolchain is specified exactly by `lean-toolchain`.
 
-The package has no remote URL, Git history, hosted CI, or registry-specific
-comparator configuration. Those are optional distribution arrangements, not
-prerequisites for local verification. A public hosting destination can use the
-same commands. Source archives are accompanied by a SHA-256 digest.
+The package includes a separate Challenge/Solution configuration. The
+[Palomar guide](PALOMAR.md) describes the sandboxed Linux check and the two
+manual GitHub workflows supplied in the upload bundle. Source archives are
+accompanied by a SHA-256 digest. A workflow draft is not evidence of a completed run.
 
 ## Updates
 

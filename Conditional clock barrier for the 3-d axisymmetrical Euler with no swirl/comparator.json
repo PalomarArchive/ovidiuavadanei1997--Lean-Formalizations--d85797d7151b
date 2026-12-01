@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ClockBarrier.Euler.axis_clock_barrier",
+    "ClockBarrier.Euler.general_clock_continuation",
+    "ClockBarrier.Euler.smallest_singularValue_evolution",
+    "ClockBarrier.Euler.general_driver_bound",
+    "ClockBarrier.Euler.local_general_coherence",
+    "ClockBarrier.Euler.local_axis_coherence",
+    "ClockBarrier.Analysis.exists_curl_holder_logarithmic_constant",
+    "ClockBarrier.Euler.vorticity_holder_growth_and_bkm_bounds",
+    "ClockBarrier.Euler.uniform_local_classical_euler"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

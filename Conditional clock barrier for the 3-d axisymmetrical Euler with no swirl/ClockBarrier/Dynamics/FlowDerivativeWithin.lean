@@ -34,7 +34,7 @@ theorem continuousOn_fderiv_flow_Icc (x : E) {b : ℝ} (hb : b ∈ Ico 0 T) :
     ContinuousOn (fun t => fderiv ℝ (Φ t) x) (Icc 0 b) := by
   obtain ⟨K, hK⟩ := hbound b hb
   have hsub : Icc 0 b ⊆ Ico 0 T := fun _ hs => ⟨hs.1, hs.2.trans_lt hb.2⟩
-  exact continuousOn_iff_continuous_restrict.mpr
+  exact continuousOn_iff_continuous_domRestrict.mpr
     ((continuous_fderiv_flow hb.1 (hu.mono (prod_mono hsub subset_rfl))
       (fun s hs => hdiff s (hsub hs)) (hD.mono (prod_mono hsub subset_rfl)) hK
       (fun y => (hcont y).mono hsub)

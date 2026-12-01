@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Paths are relative to this Lean project directory within Lean-Formalizations.
+version: "v0.4"
+
+project:
+  name: "Conditional Euler clock barrier"
+  description: >-
+    Lean 4 proofs of conditional Lagrangian clock barriers for three-dimensional
+    axisymmetric incompressible Euler flow without swirl at and above the
+    C^{1,1/3} threshold. The development proves classical continuation from
+    general coherence, a uniform physical axis-Jacobian barrier, local membership
+    in both coherence classes, the smallest-singular-value evolution formula,
+    and the uniform directional strain estimate. It also proves the supporting
+    Euler local-existence and BKM continuation theory.
+  authors:
+    - "Ovidiu-Neculai Avadanei"
+  responsible_maintainers:
+    - "Ovidiu-Neculai Avadanei"
+  license: "Apache-2.0"
+  url: "https://github.com/ovidiuavadanei1997/Lean-Formalizations/tree/main/Conditional%20clock%20barrier%20for%20the%203-d%20axisymmetrical%20Euler%20with%20no%20swirl"
+
+# No repository wrapper is declared: this project contains the substantive proofs.
+
+sources:
+  - title: "A conditional Lagrangian clock barrier at the C¹,⅓ threshold for axisymmetric Euler without swirl"
+    authors:
+      - "Ovidiu-Neculai Avadanei"
+    id: "https://arxiv.org/abs/2605.31587v3"
+    type: "paper"
+    location: "Theorems 1.1 and 1.2; Propositions 3.1, 3.2 and 4.2; Lemma 4.1"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Version 3 is the source used for the statement and proof-correspondence
+      audits. The author directed the formalization and approved the exact
+      public statements, definitions and conventions. The correspondence includes
+      the corrections and explicit conventions recorded in
+      docs/ERRATA-AND-DEVIATIONS.md. Source hashes are recorded in
+      verification/paper-source.json. The manuscript is a separate work and is
+      not covered by the software license.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: "General mathematical library; dependency revisions are pinned in lake-manifest.json."
+  - id: "https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+    relationship: "adapts"
+    note: >-
+      Selected analytic constructions and smooth Euler machinery were adapted
+      into 60 local modules. Attribution and modifications are recorded in
+      their headers and docs/THIRD-PARTY.md; the upstream Apache-2.0 license is
+      preserved. This development does not import an upstream compiled Euler
+      library or certify the upstream repository's separate PDE results.
+
+classification:
+  arxiv:
+    - "math.AP"
+  msc2020:
+    - "35Q31" # Euler equations
+    - "35B65" # Smoothness and regularity of solutions to PDEs
+    - "76B03" # Existence, uniqueness and regularity for incompressible inviscid fluids
+
+status:
+  scope: >-
+    Complete proofs of the six numbered results listed below, under the explicit
+    conventions and corrections documented in docs/ERRATA-AND-DEVIATIONS.md,
+    together with three additional public supporting theorems. Flow construction,
+    Cauchy transport, volume preservation, energy conservation, uniqueness,
+    symmetry preservation, uniform local existence and BKM continuation are
+    proved in the development. The Lorentz-space comparison remark and background
+    literature survey claims are outside the formalized scope.
+  # Deliberate holes in Challenge.lean are excluded by the v0.4 schema.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - description: "Theorem 1.1: classical continuation from general coherence, without requiring continued coherence."
+      declaration: "ClockBarrier.Euler.general_clock_continuation"
+      file: "ClockBarrier/Frozen/GeneralContinuation.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Theorem 1.2: a uniform positive lower bound for the physical meridional Jacobian on the axis."
+      declaration: "ClockBarrier.Euler.axis_clock_barrier"
+      file: "ClockBarrier/Frozen/AxisBarrier.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Proposition 3.1: local general coherence for a classical solution with initially axisymmetric no-swirl data."
+      declaration: "ClockBarrier.Euler.local_general_coherence"
+      file: "ClockBarrier/Frozen/LocalGeneralCoherence.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Proposition 3.2: local axis coherence, with the approved initial reflection symmetry."
+      declaration: "ClockBarrier.Euler.local_axis_coherence"
+      file: "ClockBarrier/Frozen/LocalAxisCoherence.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Lemma 4.1: smallest-singular-value evolution, including repeated singular values."
+      declaration: "ClockBarrier.Euler.smallest_singularValue_evolution"
+      file: "ClockBarrier/Frozen/SingularValueEvolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Proposition 4.2: the uniform directional strain driver bound on unit smallest-singular directions."
+      declaration: "ClockBarrier.Euler.general_driver_bound"
+      file: "ClockBarrier/Frozen/GeneralDriver.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Supporting theorem: joint Hölder Calderón–Zygmund and logarithmic supremum estimates."
+      declaration: "ClockBarrier.Analysis.exists_curl_holder_logarithmic_constant"
+      file: "ClockBarrier/Frozen/CurlHolderLogarithmic.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Supporting theorem: vorticity Hölder growth and uniform bounds under BKM integrability."
+      declaration: "ClockBarrier.Euler.vorticity_holder_growth_and_bkm_bounds"
+      file: "ClockBarrier/Frozen/VorticityHolderGrowth.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "Supporting theorem: uniform local classical Euler existence, with lifespan depending only on the exponent and initial norm bound."
+      declaration: "ClockBarrier.Euler.uniform_local_classical_euler"
+      file: "ClockBarrier/Frozen/UniformLocalExistence.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Mathematical authorship, interpretation of the informal proof, approval
+        of formal statements and conventions, and supervision of the Lean work.
+      cost:
+        wall_time: "Not tracked separately"
+        spend_usd: "Not tracked separately"
+        hardware: "n/a"
+      prompting_notes: >-
+        The source author supplied the mathematical argument, directed the work,
+        resolved interpretation questions, approved exact declarations and
+        conventions, and reviewed the correspondence with the manuscript.
+    - method: "agent"
+      models: ["GPT-6 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4, Mathlib and Lean language-server tooling; agents wrote and revised
+        Lean proofs and verification scripts. Separate agent reviews checked
+        source correspondence, declaration types, definitions and release metadata.
+      cost:
+        wall_time: "Not tracked separately"
+        spend_usd: "Not tracked separately"
+        hardware: "Local macOS arm64 machine for Lean checks; hosted model inference"
+      prompting_notes: >-
+        Reuse existing machinery, preserve author-approved statements, follow the
+        manuscript's proof routes, and prove auxiliary analytic inputs explicitly.
+  spend_usd: "Not tracked"
+  notes: >-
+    Human-directed, AI-assisted formalization. Agent work and author review were
+    interleaved throughout the development. Codex (GPT-6 Astra) is the
+    formalization system identified in the author's manuscript disclosure.
+    A complete per-session model log, elapsed-effort breakdown and monetary
+    accounting are not available for this report. The manuscript separately acknowledges
+    ChatGPT 5.5 Pro and ChatGPT 5.6 Sol for exploratory discussion and editorial
+    feedback during manuscript preparation. The Codex entry describes the
+    Lean formalization work.
+
+fidelity:
+  divergences: >-
+    The detailed record in docs/ERRATA-AND-DEVIATIONS.md contains five errata and
+    eight deviations relative to arXiv:2605.31587v3. The proof repairs concern
+    spectral square completion, weighted dyadic summation, first-order axis
+    regularity, the smooth-cutoff transition annulus and a constant-name typo.
+    Explicit conventions cover componentwise z-reflection, C_t(C_b^1 intersect
+    L^2) time regularity with compact-time spatial Hölder bounds, Cartesian curl,
+    half-open dyadic shells, clock cutoffs, the general tail cutoff and maximality
+    within the same uniformly finite axis-coherence class. Lemma 4.1 applies to
+    every classical Euler flow and proves an actual right derivative with an
+    attained minimum over the entire least singular eigenspace. Proposition 4.2
+    specifies unit directions and uniform constants. The underlying axis barrier
+    does not need reflection or maximality, while its public statement retains
+    both. Local coherence restricts a supplied solution to a shorter lifespan;
+    local existence is proved separately. Cylindrical transport and the
+    absolutely continuous comparison ODE are made explicit. Standard analytic
+    inputs, including BKM continuation, are proved rather than added as premises.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Ovidiu-Neculai Avadanei (author review of statements and conventions)"
+    - "Separate Codex agents (statement, definition, proof-route and release audits)"
+  notes: >-
+    The author approved the exact public statements and definitions. Separate
+    agent audits checked all nine public theorem statements and eight approved
+    definitions against the pinned source and author-approved conventions,
+    including relevant semantic and proof-assembly dependencies. The build and
+    exact-type checks passed, and 37 theorem axiom closures used only the three
+    standard axioms listed above. All 405 production modules were replayed using the same pinned Lean kernel. This replay
+    covers project declarations, with upstream dependencies imported; it is not
+    a separately implemented kernel check. Verification instructions and the
+    checker sources are included in this project. This describes review completed
+    before a Palomar submission. This Palomar candidate includes a separately
+    reviewed Mathlib-only Challenge with nine deliberate target holes and a
+    proved Solution. Manual Linux workflows are supplied for the sandboxed
+    Comparator, NanoDa and Con-Ron checks; their results must be checked on the
+    uploaded commit. No Palomar registration or completed sandboxed Linux run
+    is claimed by this metadata.
+
+alignment:
+  namespace: "ClockBarrier"
+  namespaces: ["ClockBarrier.Euler", "ClockBarrier.Analysis"]
+  theorem_guide: "THEOREM_GUIDE.md"
+  exact_type_checks: "verification/Statements.lean"
+  verification_instructions: "docs/VERIFICATION.md"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "ClockBarrier.Euler.general_clock_continuation"
+      module: "ClockBarrier.Frozen.GeneralContinuation"
+      status: "proved"
+      note: >-
+        For alpha at least 1/3, uniformly finite general coherence implies an
+        actual classical extension with the same exponent and axisymmetry
+        without swirl. Coherence after the original endpoint is not required.
+    - source: "Theorem 1.2"
+      lean: "ClockBarrier.Euler.axis_clock_barrier"
+      module: "ClockBarrier.Frozen.AxisBarrier"
+      status: "proved"
+      note: >-
+        The physical meridional Jacobian has an axis limit with a positive
+        lower bound uniform in label and time. The public statement retains
+        reflection and maximality in the same uniformly finite coherence class.
+    - source: "Proposition 3.1"
+      lean: "ClockBarrier.Euler.local_general_coherence"
+      module: "ClockBarrier.Frozen.LocalGeneralCoherence"
+      status: "proved"
+      note: >-
+        Every supplied classical solution with initial axisymmetry and no swirl
+        belongs to the general coherence class on a shorter positive lifespan,
+        for every exponent strictly between zero and one.
+    - source: "Proposition 3.2"
+      lean: "ClockBarrier.Euler.local_axis_coherence"
+      module: "ClockBarrier.Frozen.LocalAxisCoherence"
+      status: "proved"
+      note: >-
+        Local axis coherence for a supplied classical solution with initial
+        axisymmetry, no swirl and the componentwise z-reflection convention.
+        Every exponent strictly between zero and one is allowed.
+    - source: "Lemma 4.1"
+      lean: "ClockBarrier.Euler.smallest_singularValue_evolution"
+      module: "ClockBarrier.Frozen.SingularValueEvolution"
+      status: "proved"
+      note: >-
+        Strengthened to every classical Euler flow, with an actual right
+        derivative and an attained minimum over the full unit smallest left
+        singular eigenspace, including repeated singular values.
+    - source: "Proposition 4.2"
+      lean: "ClockBarrier.Euler.general_driver_bound"
+      module: "ClockBarrier.Frozen.GeneralDriver"
+      status: "proved"
+      note: >-
+        Unit directions are explicit. One integrable coefficient and one
+        constant work uniformly before the choice of flow, label, time and
+        direction, with clock exponent (3 alpha - 1)/2.
+    - source: "Supporting analysis for the BKM argument in Section 4"
+      lean: "ClockBarrier.Analysis.exists_curl_holder_logarithmic_constant"
+      module: "ClockBarrier.Frozen.CurlHolderLogarithmic"
+      status: "proved"
+      note: >-
+        Joint Holder Calderon-Zygmund and logarithmic supremum estimates with
+        one exponent-dependent constant, including zero curl Holder constant.
+        This is a supporting theorem, not a separately numbered paper result.
+    - source: "Supporting vorticity estimates for the BKM argument in Section 4"
+      lean: "ClockBarrier.Euler.vorticity_holder_growth_and_bkm_bounds"
+      module: "ClockBarrier.Frozen.VorticityHolderGrowth"
+      status: "proved"
+      note: >-
+        Vorticity Holder growth and uniform full spatial C_b^{1,alpha} and L2
+        bounds under BKM integrability. Includes time zero and zero initial
+        Holder constant; does not assume Holder-norm time continuity.
+    - source: "Supporting local Euler existence used in the BKM continuation argument"
+      lean: "ClockBarrier.Euler.uniform_local_classical_euler"
+      module: "ClockBarrier.Frozen.UniformLocalExistence"
+      status: "proved"
+      note: >-
+        A common positive lifespan depends only on the exponent and a common
+        initial norm bound, including zero bound, and constructs a solution
+        in the approved C_t(C_b^1 intersect L2) class.
+
+acknowledgements: >-
+  This development uses Lean 4 and Mathlib and adapts selected constructions from
+  NavierStokesAndEuler. Third-party authorship, copyright and license notices are
+  preserved in the source headers, NOTICE and docs/THIRD-PARTY.md. AI assistance
+  is recorded under automation.

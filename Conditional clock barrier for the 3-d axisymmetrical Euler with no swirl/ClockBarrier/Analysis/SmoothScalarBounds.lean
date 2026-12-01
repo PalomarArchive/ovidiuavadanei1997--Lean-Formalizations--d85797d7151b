@@ -35,7 +35,9 @@ theorem scalar_complexification_sobolevNorm (s : ℕ) (f : Domain 3 → ℝ)
   apply Finset.sum_congr rfl
   intro j _
   congr 1
-  exact eLpNorm_congr_norm_ae (Filter.Eventually.of_forall (scalar_complexification_tensor_norm j f hf))
+  exact eLpNorm_congr_norm_ae
+    ((Complex.ofRealLI.contDiff.comp hf).continuous_iteratedFDeriv (m := j) (by simp)).aestronglyMeasurable
+    (hf.continuous_iteratedFDeriv (m := j) (by simp)).aestronglyMeasurable (Filter.Eventually.of_forall (scalar_complexification_tensor_norm j f hf))
 
 theorem scalar_pointwise_H2 (A : SmoothL2Field ℝ) (x : Space) :
     ‖A.field x‖ ≤ smoothEmbeddingConstant*(∑ j ∈ range 3, ‖A.jetLp j‖) := by

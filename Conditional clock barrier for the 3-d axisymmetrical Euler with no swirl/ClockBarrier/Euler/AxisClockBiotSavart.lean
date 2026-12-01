@@ -108,7 +108,7 @@ theorem classical_euler_on.deriv_axis_eq_clock_add_offClock_add_far
   rw [← integral_inter_add_sdiff hA
     (hi.integrableOn (s := {a | ‖Φ t a - Φ t !₂[0, 0, z]‖ ≤ L}))] at he
   refine (h.deriv_axis_eq_biot_savart_flow hcont hode hinit haxis t ht z).trans ?_
-  simpa only [setOf_and, Set.sdiff_eq, compl_setOf, not_le, inter_comm]
+  simpa only [ofPred_and, Set.sdiff_eq, compl_ofPred, not_le, inter_comm]
     using congrArg (fun v : ℝ => -(3 / (4 * Real.pi)) * v) he.symm
 
 end ClockBarrier.Euler

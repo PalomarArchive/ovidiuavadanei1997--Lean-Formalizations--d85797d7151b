@@ -54,7 +54,7 @@ theorem exists_uniform_lintegral_holder_radial {α C : ℝ} (hα : 0 < α) (hC :
   have ht := (measurePreserving_add_right (volume : Measure E₃) (-aStar)).setLIntegral_comp_preimage_emb
     (Homeomorph.addRight (-aStar)).measurableEmbedding
     (fun a => ENNReal.ofReal (C * ‖a‖ ^ (α - 3))) (closedBall 0 R)
-  simp only [← sub_eq_add_neg, closedBall, dist_eq_norm, sub_zero, preimage_setOf_eq] at ht
+  simp only [← sub_eq_add_neg, closedBall, dist_eq_norm, sub_zero, preimage_ofPred_eq] at ht
   calc
     _ = ∫⁻ a in closedBall (0 : E₃) R, ENNReal.ofReal (C * ‖a‖ ^ (α - 3)) := by
       simpa only [closedBall, dist_eq_norm, sub_zero] using ht

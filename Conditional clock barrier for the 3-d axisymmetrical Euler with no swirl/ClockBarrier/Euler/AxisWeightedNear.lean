@@ -86,13 +86,14 @@ theorem classical_euler_on.abs_axis_near_cutoff_le
 
     simpa only [abs_mul, abs_div, abs_pow, abs_norm, abs_of_nonneg (Real.sqrt_nonneg _)] using hk
 
-  · simpa only [setOf_and, inter_comm, abs_mul, abs_div, abs_pow, abs_norm,
+  · simpa only [ofPred_and, inter_comm, abs_mul, abs_div, abs_pow, abs_norm,
       abs_of_nonneg (Real.sqrt_nonneg _)] using hbound
 
-  · exact (setIntegral_mono_set
+  · refine le_trans ?_ hcoh
+    apply setIntegral_mono_set
       ((h.integrableOn_axis_near_majorant_flow hcont hode hinit haxis t ht z L.val).mono_set
         (fun _ ha => ha.2))
       (Filter.Eventually.of_forall (fun _ => by positivity))
-      (Filter.Eventually.of_forall (fun _ ha => ⟨(lt_of_not_ge ha.2).le, ha.1⟩))).trans hcoh
+    exact Filter.Eventually.of_forall (fun _ ha => ⟨(lt_of_not_ge ha.2).le, ha.1⟩)
 
 end ClockBarrier.Euler

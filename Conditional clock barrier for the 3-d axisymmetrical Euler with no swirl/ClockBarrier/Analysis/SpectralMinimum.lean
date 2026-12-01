@@ -70,7 +70,7 @@ theorem hasDerivWithinAt_sInf_unit_inner_of_minimizer
       ⟪(x₀ : E), D x₀⟫_ℝ (Ici t₀) t₀ := by
   let q : ℝ → C(sphere (0 : E) 1, ℝ) := fun t => ⟨fun x => ⟪(x : E), A t x⟫_ℝ, by fun_prop⟩
   let g : C(sphere (0 : E) 1, ℝ) := ⟨fun x => ⟪(x : E), D x⟫_ℝ, by fun_prop⟩
-  haveI : Nonempty (sphere (0 : E) 1) := ⟨x₀⟩
+  have : Nonempty (sphere (0 : E) 1) := ⟨x₀⟩
   have hq : HasDerivWithinAt q g (Ici t₀) t₀ := hasDerivWithinAt_unit_inner hA
   have hm : sInf (range (q t₀)) = q t₀ x₀ :=
     (show IsLeast (range (q t₀)) (q t₀ x₀) from

@@ -71,10 +71,10 @@ theorem lipschitzWith_flow_paths
       HasDerivWithinAt (fun τ => Φ τ x) (u τ (Φ τ x)) (Ici τ) τ)
     (hinit : ∀ x, Φ 0 x = x) :
     LipschitzWith ⟨Real.exp (K * T), (Real.exp_pos _).le⟩
-      (fun x => (⟨fun t : Icc 0 T => Φ t.1 x, (hcont x).restrict⟩ : C(Icc 0 T, E))) := by
+      (fun x => (⟨fun t : Icc 0 T => Φ t.1 x, (hcont x).domRestrict⟩ : C(Icc 0 T, E))) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
-  apply (ContinuousMap.dist_le (by positivity)).mpr
+  apply (ContinuousMap.dist_le (mul_nonneg (Real.exp_pos _).le dist_nonneg)).mpr
   intro t
   have hg := dist_le_of_trajectories_ODE_of_mem (s := fun _ => univ)
     (fun τ hτ => (hu τ hτ).lipschitzOnWith)
@@ -117,7 +117,7 @@ theorem contDiff_flow_paths (hT : 0 ≤ T)
       HasDerivWithinAt (fun τ => Φ τ x) (u τ (Φ τ x)) (Ici τ) τ)
     (hinit : ∀ x, Φ 0 x = x) :
     ContDiff ℝ 1
-      (fun x => (⟨fun t : Icc 0 T => Φ t.1 x, (hcont x).restrict⟩ : C(Icc 0 T, E))) := by
+      (fun x => (⟨fun t : Icc 0 T => Φ t.1 x, (hcont x).domRestrict⟩ : C(Icc 0 T, E))) := by
   let U : C(Icc 0 T × E, E) :=
     ⟨fun p => u p.1.1 p.2, hu.comp_continuous (continuous_subtype_val.prodMap continuous_id)
       (fun p => ⟨p.1.2, mem_univ _⟩)⟩

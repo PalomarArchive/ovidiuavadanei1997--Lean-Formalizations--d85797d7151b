@@ -77,7 +77,7 @@ theorem exists_hasDerivWithinAt_smallest_singularValue [Nontrivial E]
   let q : ℝ → C(sphere (0 : E) 1, ℝ) := fun t =>
     ⟨fun x => ⟪(x : E), C t x⟫_ℝ, by fun_prop⟩
   let g : C(sphere (0 : E) 1, ℝ) := ⟨fun x => ⟪(x : E), D x⟫_ℝ, by fun_prop⟩
-  haveI : Nonempty (sphere (0 : E) 1) :=
+  have : Nonempty (sphere (0 : E) 1) :=
     ⟨Classical.choose (isLeast_unit_inner_sq_singularValues (F t₀) hn).1⟩
   obtain ⟨x, hmin, hgmin⟩ := exists_minimizer_minimizing (q t₀) g
   have hC : (C t₀).IsSymmetric := (IsSelfAdjoint.mul_star_self (F t₀)).isSymmetric

@@ -11,3 +11,12 @@ See docs/THIRD-PARTY.md for the complete list of adapted files and
 licenses/NavierStokesAndEuler-Apache-2.0.txt for the license.
 
 The mathematical paper is a separate work and is not included in this package.
+
+Metadata schema
+---------------
+verification/formalization-v0.4.schema.json is copied without modification from
+mathlib-initiative/formalization.yaml, commit
+99c678e569c7c4c0772db297c5ddd5e4c9b6322e.
+https://github.com/mathlib-initiative/formalization.yaml
+It is licensed under Apache-2.0; see
+licenses/formalization-yaml-Apache-2.0.txt.

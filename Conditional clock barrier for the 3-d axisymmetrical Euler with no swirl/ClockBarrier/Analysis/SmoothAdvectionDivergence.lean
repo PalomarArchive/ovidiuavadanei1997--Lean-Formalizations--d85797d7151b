@@ -48,8 +48,7 @@ theorem divergence_advection_eq_quadratic {u : Space → Space} (hu : ContDiff �
       (EuclideanSpace.single i 1) i) =
       ∑ i : Fin 3, fderiv ℝ u x (fderiv ℝ u x (EuclideanSpace.single i 1)) i := by
   have hD := (hu.fderiv_right (m := ∞) (by simp)).differentiable (by simp)
-  have hs (v w : Space) := (hu.contDiffAt (x := x)).isSymmSndFDerivAt (by simpa using
-    (ENat.natCast_le_of_coe_top_le_withTop (N := (∞ : ℕ∞ω)) le_rfl 2)) v w
+  have hs (v w : Space) := (hu.contDiffAt (x := x)).isSymmSndFDerivAt (by simp) v w
   have hz := sum_second_derivative_of_divergence_zero hu hdiv x (u x)
   rw [fderiv_clm_apply (hD x) (hu.differentiable (by simp) x)]
   simp only [add_apply, PiLp.add_apply, ContinuousLinearMap.comp_apply,

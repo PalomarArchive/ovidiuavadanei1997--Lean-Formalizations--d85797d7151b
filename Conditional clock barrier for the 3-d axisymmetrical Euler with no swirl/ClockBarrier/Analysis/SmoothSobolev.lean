@@ -58,8 +58,11 @@ theorem derivativeMagnitude_L2_le (s : ℕ) (f : Domain 3 → F)
   have hA : eLpNorm (derivativeMagnitude s f) 2 volume ≤
       ∑ j ∈ Finset.range (s+1), eLpNorm (iteratedFDeriv ℝ j f) 2 volume := by
     rw [he]
-    simpa only [eLpNorm_norm] using eLpNorm_sum_le (fun j hj =>
-      (hfL2 j (by have := Finset.mem_range.1 hj; omega)).1.norm) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    calc
+      _ ≤ ∑ j ∈ Finset.range (s+1), eLpNorm (fun x => ‖iteratedFDeriv ℝ j f x‖) 2 volume :=
+        eLpNorm_sum_le (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+      _ = _ := Finset.sum_congr rfl (fun j hj =>
+        eLpNorm_norm _ (hfL2 j (by have := Finset.mem_range.1 hj; omega)).aestronglyMeasurable)
   have hfin (j : ℕ) (hj : j ∈ Finset.range (s+1)) : eLpNorm (iteratedFDeriv ℝ j f) 2 volume ≠ ⊤ :=
     (hfL2 j (by have := Finset.mem_range.1 hj; omega)).eLpNorm_ne_top
   have hB := ENNReal.toReal_mono (ENNReal.sum_ne_top.2 hfin) hA
@@ -143,13 +146,14 @@ theorem localize_pureDerivative_L2_le (n : ℕ) (i : Fin 3) (f : Domain 3 → F)
     simp only [PiLp.norm_single, norm_one, Finset.prod_const_one, mul_one] at hA
     exact hA.trans (localize_tensor_bound n f hf x z)
   have hA := eLpNorm_le_nnreal_smul_eLpNorm_of_ae_le_mul (μ := (volume : Measure (Domain 3)))
-    (Filter.Eventually.of_forall hb) 2
+    ((pureDerivative 3 n (EuclideanSpace.single i 1) (localize f hf x)).memLp 2 volume).aestronglyMeasurable
+    (Filter.Eventually.of_forall (fun z => by exact_mod_cast hb z)) 2
   have hfin : (unitBumpCoefficient n : ℝ≥0∞) *
       eLpNorm (fun z => derivativeMagnitude n f (x+z)) 2 volume ≠ ⊤ := by finiteness
   have hB := ENNReal.toReal_mono hfin hA
   have he : eLpNorm (fun z => derivativeMagnitude n f (x+z)) 2 volume =
       eLpNorm (derivativeMagnitude n f) 2 volume := by
-    simpa only [Function.comp_def] using eLpNorm_comp_measurePreserving (p := (2 : ℝ≥0∞)) hq.1 htrans
+    simpa only [Function.comp_def] using eLpNorm_comp_measurePreserving (p := (2 : ℝ≥0∞)) hq.aestronglyMeasurable htrans
   rw [he] at hB
   simp only [ENNReal.toReal_mul, ENNReal.coe_toReal] at hB
   rw [SchwartzMap.norm_toLp]

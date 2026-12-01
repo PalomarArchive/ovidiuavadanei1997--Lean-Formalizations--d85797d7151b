@@ -123,7 +123,8 @@ theorem fourier_L1_le_sobolevNorm (d : ℕ) (s : ℝ) (hs : (d : ℝ) < 2 * s)
     ext ξ
     simp only [Pi.smul_apply', weightedFourier_apply, smul_smul, besselWeight_neg_mul, one_smul]
   have hh := eLpNorm_smul_le_mul_eLpNorm (p := 2) (q := 2) (r := 1)
-    ((weightedFourier d s f).memLp 2 volume).1 (reciprocal_weight_memLp d s hs).1
+    (reciprocal_weight_memLp d s hs).aestronglyMeasurable
+    ((weightedFourier d s f).memLp 2 volume).aestronglyMeasurable
   rw [hid] at hh
   have hfin : eLpNorm (besselWeight d (-s)) 2 volume *
       eLpNorm (weightedFourier d s f) 2 volume ≠ ⊤ :=
@@ -161,7 +162,7 @@ theorem fourier_pureDerivative_norm (d n : ℕ) (v : Domain d)
     simp only [smul_apply,
       SchwartzMap.smulLeftCLM_apply_apply ht, norm_smul]
     have hc : ‖(2 * Real.pi * Complex.I : ℂ)‖ = 2 * Real.pi := by
-      simp [Real.pi_pos.le]
+      simp
     rw [hc, ih, pow_succ, pow_succ]
     ring
 
@@ -173,7 +174,8 @@ noncomputable def normLp (d : ℕ) (f : 𝓢(Domain d, F)) :
 omit [CompleteSpace F] in
 theorem norm_normLp (d : ℕ) (f : 𝓢(Domain d, F)) :
     ‖normLp d f‖ = ‖f.toLp 2‖ := by
-  simp only [normLp, Lp.norm_toLp, eLpNorm_norm, SchwartzMap.norm_toLp]
+  simp only [normLp, Lp.norm_toLp, eLpNorm_norm _ (f.memLp 2 volume).aestronglyMeasurable,
+    SchwartzMap.norm_toLp]
 
 omit [CompleteSpace F] in
 theorem coe_normLp (d : ℕ) (f : 𝓢(Domain d, F)) :

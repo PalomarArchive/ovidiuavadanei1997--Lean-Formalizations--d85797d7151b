@@ -29,9 +29,9 @@ theorem hasDerivWithinAt_euclideanMatrix_of_operator_ode
     {s : Set ℝ} {t : ℝ} (hA : HasDerivWithinAt A (M.comp (A t)) s t) :
     HasDerivWithinAt (fun r => euclideanMatrix (A r))
       (euclideanMatrix M * euclideanMatrix (A t)) s t := by
-  letI : NormedAddCommGroup (Matrix (Fin 3) (Fin 3) ℝ) :=
+  let : NormedAddCommGroup (Matrix (Fin 3) (Fin 3) ℝ) :=
     inferInstanceAs (NormedAddCommGroup (Fin 3 → Fin 3 → ℝ))
-  letI : NormedSpace ℝ (Matrix (Fin 3) (Fin 3) ℝ) :=
+  let : NormedSpace ℝ (Matrix (Fin 3) (Fin 3) ℝ) :=
     inferInstanceAs (NormedSpace ℝ (Fin 3 → Fin 3 → ℝ))
   have h : HasFDerivAt (fun B : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) =>
       euclideanMatrix B) euclideanMatrix (A t) :=
@@ -57,7 +57,7 @@ theorem det_fderiv_flow_eq_one
     (x : EuclideanSpace ℝ (Fin 3)) {t : ℝ} (ht : t ∈ Icc 0 T) :
     (fderiv ℝ (Φ t) x).toLinearMap.det = 1 := by
   have hc : ContinuousOn (fun s => euclideanMatrix (fderiv ℝ (Φ s) x)) (Icc 0 T) := by
-    apply continuousOn_iff_continuous_restrict.mpr
+    apply continuousOn_iff_continuous_domRestrict.mpr
     exact euclideanMatrix.continuous.comp
       ((continuous_fderiv_flow hT hu hdiff hD hbound hcont hode hinit).comp
         (continuous_id.prodMk continuous_const))

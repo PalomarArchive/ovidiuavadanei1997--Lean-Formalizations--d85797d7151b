@@ -34,7 +34,7 @@ theorem isClosed_exists_mem_relation_closedBall {R : Set (X × Y)} (hR : IsClose
     (R ∩ Prod.snd ⁻¹' closedBall y r) (hR.inter (isClosed_closedBall.preimage continuous_snd))
     using 1
   ext x
-  simp only [mem_setOf_eq, mem_image, Prod.exists, mem_inter_iff, mem_preimage,
+  simp only [mem_ofPred_eq, mem_image, Prod.exists, mem_inter_iff, mem_preimage,
     mem_closedBall, exists_and_right, exists_eq_right]
 
 /-- Refine a measurable approximation to a nonempty closed fiber while controlling its jump. -/

@@ -60,7 +60,7 @@ theorem classical_euler_on.integrableOn_axis_near_majorant_flow
   have hi := (h.integrableOn_comp_flow_preimage hcont hode hinit ht).mpr
     (h.integrableOn_axis_near_majorant t ht (haxis t ht) (Φ t !₂[0, 0, z] 2) L)
   simpa only [← h.flow_axis_eq hcont hode hinit haxis t ht z,
-    Metric.closedBall, dist_eq_norm, preimage_setOf_eq] using hi
+    Metric.closedBall, dist_eq_norm, preimage_ofPred_eq] using hi
 
 /-- The source's closed off-clock coherence condition bounds the strict
 off-clock contribution in the signed Biot–Savart decomposition. -/

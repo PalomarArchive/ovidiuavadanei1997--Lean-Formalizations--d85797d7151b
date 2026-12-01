@@ -73,7 +73,7 @@ theorem classical_euler_on.exists_measurable_singular_frame
   choose V hm hV using fun t : Ico 0 T =>
     h.exists_measurable_singular_frame_at hcont hode hinit t.property
   exact ⟨fun t a => if ht : t ∈ Ico 0 T then V ⟨t, ht⟩ a else LinearIsometryEquiv.refl ℝ E₃,
-    fun t ht i j => by simpa only [dif_pos ht] using hm ⟨t, ht⟩ i j,
-    fun t ht a => by simpa only [dif_pos ht] using hV ⟨t, ht⟩ a⟩
+    fun t ht i j => by simpa only [dite_eq_left ht] using hm ⟨t, ht⟩ i j,
+    fun t ht a => by simpa only [dite_eq_left ht] using hV ⟨t, ht⟩ a⟩
 
 end ClockBarrier.Euler

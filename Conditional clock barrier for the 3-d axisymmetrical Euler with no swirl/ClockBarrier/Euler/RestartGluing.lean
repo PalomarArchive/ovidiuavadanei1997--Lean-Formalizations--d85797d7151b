@@ -47,7 +47,7 @@ theorem classical_euler_on.glue_restart
   let w (t : ℝ) := if t < T then u t else v (t - a)
   let r (t : ℝ) := if t < T then p t else q (t - a)
   let F (t : ℝ) := if t < T then D t else E (t - a)
-  refine ⟨w, r, ?_, fun t ht => if_pos ht.2⟩
+  refine ⟨w, r, ?_, fun t ht => ite_eq_left ht.2⟩
   refine ⟨hT.trans hreach, hα, hα1, ?hu, ⟨F, ?hD, ?hd, ?hH⟩,
     ?hL, ?hLt, ?hp, ?hg, ?he, ?hz⟩
   case he =>
@@ -58,7 +58,7 @@ theorem classical_euler_on.glue_restart
       have hevent : (fun s => w s x) =ᶠ[𝓝[Ico 0 (a + τ)] t] (fun s => u s x) := by
         filter_upwards [(Analysis.eventuallyEq_patch_left u (fun s => v (s - a)) hcut).filter_mono nhdsWithin_le_nhds] with s hs
         exact congrArg (fun f : E₃ →ᵇ E₃ => f x) hs
-      simpa only [w, r, if_pos hcut] using
+      simpa only [w, r, ite_eq_left hcut] using
         hder.congr_of_eventuallyEq_of_mem hevent ht
     · have hat : a < t := ha.2.trans_le (le_of_not_gt hcut)
       have hnt : t - a ∈ Ioo 0 τ := ⟨sub_pos.mpr hat, by linarith [ht.2]⟩
@@ -67,7 +67,7 @@ theorem classical_euler_on.glue_restart
       have hevent : (fun s => w s x) =ᶠ[𝓝 t] (fun s => v (s - a) x) := by
         filter_upwards [Analysis.eventuallyEq_patch_right heq hat] with s hs
         exact congrArg (fun f : E₃ →ᵇ E₃ => f x) hs
-      simpa only [w, r, if_neg hcut, one_smul] using
+      simpa only [w, r, ite_eq_right hcut, one_smul] using
         (hder.congr_of_eventuallyEq hevent).hasDerivWithinAt (s := Ico 0 (a + τ))
   case hLt =>
     intro t ht
@@ -77,7 +77,7 @@ theorem classical_euler_on.glue_restart
       apply hlim.congr'
       filter_upwards [(Analysis.eventuallyEq_patch_left u (fun s => v (s - a)) hcut).filter_mono
         nhdsWithin_le_nhds] with s hs
-      simp only [w, if_pos hcut] at hs ⊢
+      simp only [w, ite_eq_left hcut] at hs ⊢
       rw [hs]
     · have hat : a < t := ha.2.trans_le (le_of_not_gt hcut)
       have hnt : t - a ∈ Ioo 0 τ := ⟨sub_pos.mpr hat, by linarith [ht.2]⟩
@@ -89,7 +89,7 @@ theorem classical_euler_on.glue_restart
         nhdsWithin_le_nhds] with s hs
       change eLpNorm (fun x => v (s - a) x - v (t - a) x) 2 volume =
         eLpNorm (fun x => w s x - w t x) 2 volume
-      rw [show w s = v (s - a) from hs, show w t = v (t - a) from if_neg hcut]
+      rw [show w s = v (s - a) from hs, show w t = v (t - a) from ite_eq_right hcut]
   case hH =>
     intro b hb
     let c : ℝ := (a + T) / 2
@@ -102,7 +102,7 @@ theorem classical_euler_on.glue_restart
     refine ⟨max H₁ H₂, fun t ht => ?_⟩
     by_cases htc : t ≤ c
     · have htT : t < T := htc.trans_lt hcT
-      simpa only [F, if_pos htT] using (h₁ t ⟨ht.1, htc⟩).mono (le_max_left H₁ H₂)
+      simpa only [F, ite_eq_left htT] using (h₁ t ⟨ht.1, htc⟩).mono (le_max_left H₁ H₂)
     · have hat : a < t := hac.trans (lt_of_not_ge htc)
       have hFt : F t = E (t - a) := Analysis.patch_eq_right hdeq hat
       rw [hFt]
@@ -125,26 +125,26 @@ theorem classical_euler_on.glue_restart
   case hd =>
     intro t ht x
     by_cases hc : t < T
-    · simpa only [w, F, if_pos hc] using hd t ⟨ht.1, hc⟩ x
-    · simpa only [w, F, if_neg hc] using
+    · simpa only [w, F, ite_eq_left hc] using hd t ⟨ht.1, hc⟩ x
+    · simpa only [w, F, ite_eq_right hc] using
         hed (t - a) (hm ⟨ha.2.trans_le (le_of_not_gt hc), ht.2⟩) x
   case hL =>
     intro t ht
     by_cases hc : t < T
-    · simpa only [w, if_pos hc] using hL t ⟨ht.1, hc⟩
-    · simpa only [w, if_neg hc] using
+    · simpa only [w, ite_eq_left hc] using hL t ⟨ht.1, hc⟩
+    · simpa only [w, ite_eq_right hc] using
         hvL (t - a) (hm ⟨ha.2.trans_le (le_of_not_gt hc), ht.2⟩)
   case hp =>
     intro t ht
     by_cases hc : t < T
-    · simpa only [r, if_pos hc] using hp t ⟨ht.1, hc⟩
-    · simpa only [r, if_neg hc] using
+    · simpa only [r, ite_eq_left hc] using hp t ⟨ht.1, hc⟩
+    · simpa only [r, ite_eq_right hc] using
         hq (t - a) (hm ⟨ha.2.trans_le (le_of_not_gt hc), ht.2⟩)
   case hz =>
     intro t ht x
     by_cases hc : t < T
-    · simpa only [w, if_pos hc] using hz t ⟨ht.1, hc⟩ x
-    · simpa only [w, if_neg hc] using
+    · simpa only [w, ite_eq_left hc] using hz t ⟨ht.1, hc⟩ x
+    · simpa only [w, ite_eq_right hc] using
         hvz (t - a) (hm ⟨ha.2.trans_le (le_of_not_gt hc), ht.2⟩) x
 
 end ClockBarrier.Euler

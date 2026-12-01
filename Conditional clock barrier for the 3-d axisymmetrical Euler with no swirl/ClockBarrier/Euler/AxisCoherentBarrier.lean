@@ -50,7 +50,7 @@ theorem axis_coherent_on.uniform_physical_axis_barrier
       ∑ n ∈ q, ((2 : ℝ) ^ n) ^ (α : ℝ) * b t z n ≤ Tail.val := by
     apply le_trans _ ((le_csSup (htail t ht).2.1 (Set.mem_range_self z)).trans
       (htail t ht).2.2.le)
-    refine (Finset.sum_congr rfl (fun n hn => (if_pos (hq n hn)).symm)).trans_le
+    refine (Finset.sum_congr rfl (fun n hn => (ite_eq_left (hq n hn)).symm)).trans_le
       (((htail t ht).1 z).sum_le_tsum q ?_)
     exact fun n _ => by
       split_ifs

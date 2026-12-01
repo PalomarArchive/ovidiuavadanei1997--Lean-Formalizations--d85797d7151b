@@ -5,7 +5,7 @@ See licenses/NavierStokesAndEuler-Apache-2.0.txt.
 Modifications: focused imports, namespaces, module interface and pinned Mathlib compatibility.
 -/
 module
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

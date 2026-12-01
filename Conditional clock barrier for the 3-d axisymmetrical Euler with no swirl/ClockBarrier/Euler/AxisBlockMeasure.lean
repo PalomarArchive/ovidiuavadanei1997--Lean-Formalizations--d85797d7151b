@@ -79,7 +79,7 @@ theorem iUnion_axisClockBlock_inter_strict_ae_eq
     (⋃ p : ℤ × ℤ, axisClockBlock Φ J z L ℓ p.1 p.2 ∩
       {a | ‖a - !₂[0, 0, z]‖ < ℓ.val}) =ᵐ[volume]
         {a | ‖a - !₂[0, 0, z]‖ ≤ ℓ.val ∧ ‖Φ a - Φ !₂[0, 0, z]‖ ≤ L.val} := by
-  exact (Filter.EventuallyEq.countable_iUnion
+  exact (Filter.EventuallyEqSet.countable_iUnion
     (fun p : ℤ × ℤ => (axisClockBlock_ae_eq_inter_strict Φ J z L ℓ p.1 p.2).symm)).trans
       (iUnion_axisClockBlock_ae_eq Φ J z L ℓ)
 

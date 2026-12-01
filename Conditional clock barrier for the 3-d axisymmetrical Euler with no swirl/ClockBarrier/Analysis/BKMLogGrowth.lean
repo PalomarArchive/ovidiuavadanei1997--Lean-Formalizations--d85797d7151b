@@ -79,5 +79,6 @@ theorem exists_uniform_integral_bound_of_logarithmic_growth
     simpa only [A, Pi.add_apply, intervalIntegral.integral_same, add_zero, one_mul] using hg
   exact (le_add_of_nonneg_left zero_le_one).trans
     (hg'.trans (Real.exp_le_exp.mpr (by
-      simpa only [intervalIntegral.integral_of_le ht.1] using hi)))
+      rw [intervalIntegral.integral_of_le ht.1]
+      exact hi)))
 end ClockBarrier.Analysis

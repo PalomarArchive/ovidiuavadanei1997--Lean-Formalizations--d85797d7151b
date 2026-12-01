@@ -73,3 +73,10 @@ Mathlib and its transitive dependencies are fetched separately at the revisions
 in [lake-manifest.json](../lake-manifest.json). Their licenses and copyright
 notices remain in those dependency repositories. Lean is installed separately.
 The manuscript is cited but is not redistributed or relicensed by this package.
+
+## Metadata schema
+
+The unmodified [v0.4 metadata schema](../verification/formalization-v0.4.schema.json)
+is from [mathlib-initiative/formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml/tree/99c678e569c7c4c0772db297c5ddd5e4c9b6322e),
+commit `99c678e569c7c4c0772db297c5ddd5e4c9b6322e`. Its
+[Apache-2.0 license](../licenses/formalization-yaml-Apache-2.0.txt) is included.

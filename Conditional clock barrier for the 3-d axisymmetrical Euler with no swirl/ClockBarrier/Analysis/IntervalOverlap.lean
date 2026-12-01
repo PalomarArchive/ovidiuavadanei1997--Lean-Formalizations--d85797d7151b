@@ -16,7 +16,7 @@ open scoped Topology
 theorem eventuallyEq_patch_left {X : Type*} (f g : ℝ → X) {T t : ℝ} (ht : t < T) :
     (fun s => if s < T then f s else g s) =ᶠ[𝓝 t] f := by
   filter_upwards [Iio_mem_nhds ht] with s hs
-  exact if_pos hs
+  exact ite_eq_left hs
 
 /-- Agreement on the open overlap makes the patch equal to its second branch. -/
 theorem patch_eq_right {X : Type*} {f g : ℝ → X} {a T t : ℝ}
@@ -75,7 +75,7 @@ theorem continuousOn_patch_prod {X Y : Type*} [TopologicalSpace X] [TopologicalS
     apply ((hf q ⟨⟨hq.1.1, hT⟩, mem_univ _⟩).mono_of_mem_nhdsWithin hm).congr_of_eventuallyEq_of_mem _ hq
     filter_upwards [mem_nhdsWithin_of_mem_nhds
       (continuous_fst.continuousAt.eventually (Iio_mem_nhds hT))] with z hz
-    exact if_pos hz
+    exact ite_eq_left hz
   · have hat : a < q.1 := haT.trans_le (le_of_not_gt hT)
     have hc := (hg q ⟨⟨hat, hq.1.2⟩, mem_univ _⟩).continuousAt
       (prod_mem_nhds (Ioo_mem_nhds hat hq.1.2) univ_mem)

@@ -34,7 +34,7 @@ theorem smooth_field_of_jet_limits (A : ℕ → SmoothL2Field V)
       _ (fun y => (hu n).tendsto_at y) x
     intro k y
     have h := ((A k).smooth.differentiable_iteratedFDeriv
-      (show (n : ℕ∞ω) < (∞ : ℕ∞ω) by exact_mod_cast ENat.coe_lt_top n) y).hasFDerivAt
+      (show (n : ℕ∞ω) < (∞ : ℕ∞ω) by exact_mod_cast ENat.natCast_lt_top n) y).hasFDerivAt
     convert! (by simpa only [fderiv_iteratedFDeriv, Function.comp_def, L] using h) using 1
   let f : Space → V := fun x => (continuousMultilinearCurryFin0 ℝ Space V) (G 0 x)
   have hj (n : ℕ) : iteratedFDeriv ℝ n f = (G n : Space → Space [×n]→L[ℝ] V) := by

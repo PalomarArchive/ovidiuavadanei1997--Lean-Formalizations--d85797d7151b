@@ -1,0 +1,73 @@
+# Manual draft: upload the complete package before running.
+name: Clock barrier comparator and kernels
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: 2
+    defaults:
+      run:
+        shell: bash
+        working-directory: "Conditional clock barrier for the 3-d axisymmetrical Euler with no swirl"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Free hosted runner disk space
+        run: |
+          set -Eeuo pipefail
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 20971520
+      - name: Install pinned elan
+        run: |
+          set -Eeuo pipefail
+          mkdir -p "$RUNNER_TEMP/clock-barrier-elan"
+          curl --fail --silent --show-error --location 'https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz' -o "$RUNNER_TEMP/clock-barrier-elan/elan.tar.gz"
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  '"$RUNNER_TEMP/clock-barrier-elan/elan.tar.gz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/clock-barrier-elan/elan.tar.gz" -C "$RUNNER_TEMP/clock-barrier-elan"
+          "$RUNNER_TEMP/clock-barrier-elan/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned dependency cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/mathlib
+          key: clock-barrier-comparator-${{ runner.os }}-${{ hashFiles('**/lean-toolchain', '**/lake-manifest.json') }}
+          restore-keys: |
+            clock-barrier-comparator-${{ runner.os }}-${{ hashFiles('**/lean-toolchain', '**/lake-manifest.json') }}
+            clock-barrier-build-${{ runner.os }}-${{ hashFiles('**/lean-toolchain', '**/lake-manifest.json') }}
+      - name: Fetch pinned dependencies and Mathlib artifacts
+        run: lake exe cache get
+      - name: Install the Comparator sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Verify source inventory and checks
+        run: |
+          python3 scripts/check_release.py
+          python3 scripts/test_checks.py
+      - name: Clock barrier comparator and kernels
+        run: python3 scripts/verify_comparator.py
+      - name: Validate formalization metadata
+        run: |
+          python3 -m venv "$RUNNER_TEMP/clock-barrier-metadata"
+          "$RUNNER_TEMP/clock-barrier-metadata/bin/pip" install --disable-pip-version-check -r scripts/metadata-requirements.txt
+          "$RUNNER_TEMP/clock-barrier-metadata/bin/python" scripts/check_metadata.py
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clock-barrier-comparator-${{ github.sha }}
+          path: "Conditional clock barrier for the 3-d axisymmetrical Euler with no swirl/.verification/"
+          include-hidden-files: true
+          if-no-files-found: warn

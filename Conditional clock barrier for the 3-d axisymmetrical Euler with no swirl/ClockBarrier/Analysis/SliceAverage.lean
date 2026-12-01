@@ -36,7 +36,7 @@ theorem ae_fiber_measure_ne_zero
   have hm := measurable_measure_prodMk_left (ν := ν) hS
   have hp : MeasurableSet {p : X × Y | p ∈ S → ν (Prod.mk p.1 ⁻¹' S) ≠ 0} := by
     simpa only [preimage, compl_def, union_def, mem_singleton_iff,
-      Function.comp_apply, imp_iff_not_or, mem_setOf_eq] using
+      Function.comp_apply, imp_iff_not_or, mem_ofPred_eq] using
       hS.compl.union ((hm.comp measurable_fst) (measurableSet_singleton 0)).compl
   refine (ae_restrict_iff' hS).2 ((Measure.ae_prod_iff_ae_ae hp).2
     (Filter.Eventually.of_forall (fun x => ?_)))

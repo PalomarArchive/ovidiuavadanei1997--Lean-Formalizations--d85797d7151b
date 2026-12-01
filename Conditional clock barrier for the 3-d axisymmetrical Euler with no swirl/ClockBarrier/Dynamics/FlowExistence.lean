@@ -138,8 +138,8 @@ theorem exists_flow_Icc (hT : 0 ≤ T) {u : ℝ → E → E} {K : ℝ≥0}
     fun x => ((γ x).continuous.comp continuous_projIcc).continuousOn, fun x t ht => ?_⟩
   have hd : HasDerivWithinAt (fun s => γ x (projIcc 0 T hT s))
       (u t (γ x (projIcc 0 T hT t))) (Icc 0 T) t := by
-    simpa only [U, ContinuousMap.coe_mk, projIcc_of_mem hT (Ico_subset_Icc_self ht)]
-      using (htraj x).2 t (Ico_subset_Icc_self ht)
+    rw [projIcc_of_mem hT (Ico_subset_Icc_self ht)]
+    exact (htraj x).2 t (Ico_subset_Icc_self ht)
   apply hd.mono_of_mem_nhdsWithin
   filter_upwards [self_mem_nhdsWithin,
     nhdsWithin_le_nhds (Iio_mem_nhds ht.2)] with s hs hsT

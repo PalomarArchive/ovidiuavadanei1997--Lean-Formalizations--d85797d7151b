@@ -95,7 +95,7 @@ theorem exists_uniform_holder_bound_fderiv_flow [CompleteSpace E] [FiniteDimensi
     fun s hs => by simpa only [mul_one, Function.comp_def] using
       (hholder s hs).comp (hLip s hs).holderWith
   have hJc : ∀ a, ContinuousOn (fun s => fderiv ℝ (Φ s) a) (Icc 0 T) := fun a =>
-    continuousOn_iff_continuous_restrict.mpr
+    continuousOn_iff_continuous_domRestrict.mpr
       ((continuous_fderiv_flow hT hu hdiff hD hbound hcont hode hinit).comp
         (continuous_id.prodMk continuous_const))
   exact exists_uniform_holder_bound_linearized_paths (A := fun s a => fderiv ℝ (u s) (Φ s a))

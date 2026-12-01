@@ -33,7 +33,7 @@ theorem exists_holderWith_fderiv_rescaled_velocity
     {u : E₃ → E₃} {H α : ℝ≥0} (hu : Differentiable ℝ u)
     (hD : HolderWith H α (fderiv ℝ u)) {ε : ℝ} (hε : ε ≠ 0) :
     ∃ Hε : ℝ≥0, HolderWith Hε α (fderiv ℝ (fun y => ε⁻¹ • u (ε • y))) := by
-  have hs := (ε • ContinuousLinearMap.id ℝ E₃).lipschitz.holderWith
+  have hs := (ε • ContinuousLinearMap.id ℝ E₃).lipschitzWith.holderWith
   have hc := hD.comp hs
   refine ⟨H * ‖ε • ContinuousLinearMap.id ℝ E₃‖₊ ^ (α : ℝ), ?_⟩
   have heq : fderiv ℝ (fun y => ε⁻¹ • u (ε • y)) = fun x => fderiv ℝ u (ε • x) :=

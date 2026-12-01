@@ -90,7 +90,7 @@ theorem exists_uniform_curl_holder_constant {α : ℝ≥0} (hα : 0 < α) (hα�
     (fun z => by simpa only [hdv] using hdivD (r • z + y)) hHv (r⁻¹ • (x - y)) hb
   simp only [hdv, smul_inv_smul₀ hr.ne', sub_add_cancel, smul_zero, zero_add,
     NNReal.coe_mul, NNReal.coe_rpow, coe_nnnorm, Real.norm_of_nonneg hr.le] at hcomp
-  simp only [dist_eq_norm, NNReal.coe_mul]
+  simp only [dist_eq_norm]
   change ‖D x - D y‖ ≤ ((c + 1) * (H : ℝ)) * r ^ (α : ℝ)
   simpa only [mul_assoc] using hcomp.trans
     (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)

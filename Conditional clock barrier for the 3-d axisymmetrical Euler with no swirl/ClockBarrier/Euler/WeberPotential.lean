@@ -53,12 +53,12 @@ theorem classical_euler_on.exists_weber_potential
     exact continuous_eval.comp ((hh.comp continuous_snd).prodMk continuous_fst)
   have hJjoint := Dynamics.continuous_fderiv_flow hb.1 hu₀ hd₀ hD₀ hK hc₀ ho₀ hinit
   have hΦc : ContinuousOn (fun q : ℝ × E₃ => Φ q.1 q.2) (Icc 0 b ×ˢ univ) := by
-    apply continuousOn_iff_continuous_restrict.mpr
+    apply continuousOn_iff_continuous_domRestrict.mpr
     exact hjoint.comp ((continuous_subtype_val.fst.subtype_mk
       (fun q => q.property.1)).prodMk continuous_subtype_val.snd)
   have hJc : ContinuousOn (fun q : ℝ × E₃ => fderiv ℝ (Φ q.1) q.2)
       (Icc 0 b ×ˢ univ) := by
-    apply continuousOn_iff_continuous_restrict.mpr
+    apply continuousOn_iff_continuous_domRestrict.mpr
     exact hJjoint.comp ((continuous_subtype_val.fst.subtype_mk
       (fun q => q.property.1)).prodMk continuous_subtype_val.snd)
   have he := h

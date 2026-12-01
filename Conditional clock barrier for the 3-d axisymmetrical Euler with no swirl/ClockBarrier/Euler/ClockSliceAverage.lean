@@ -35,7 +35,7 @@ theorem ae_norm_clock_slice_average_sub_le
   rw [show avg (V.symm (a - aStar) 2) =
       (volume (A (V.symm (a - aStar) 2))).toReal⁻¹ •
         ∫ q in A (V.symm (a - aStar) 2),
-          W (aStar + V !₂[q 0, q 1, V.symm (a - aStar) 2]) from if_neg ha0]
+          W (aStar + V !₂[q 0, q 1, V.symm (a - aStar) 2]) from ite_eq_right ha0]
   exact Analysis.norm_normalized_integral_sub_le ha0
     (clock_slice_measure_lt_top aStar V hclock _).ne
     (integrableOn_clock_slice aStar V hclock W _)

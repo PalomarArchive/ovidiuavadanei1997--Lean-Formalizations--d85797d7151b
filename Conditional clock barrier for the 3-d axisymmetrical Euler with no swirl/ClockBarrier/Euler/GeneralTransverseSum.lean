@@ -93,13 +93,13 @@ theorem classical_euler_on.transverse_majorant_sum_bound
       refine hr.trans ((mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hκ (by positivity)) hw).trans_eq ?_)
       dsimp only [C, bt]
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
       ring
     · have hE : E k = ∅ := by
         apply Set.eq_empty_iff_forall_notMem.mpr
         intro a ha
         exact hk (Geometry.axial_shell_lt_clock_radius V ha.1.1.1 ha.1.2).le
-      simp only [r, hE, setIntegral_empty, bt, if_neg hk, mul_zero, le_refl]
+      simp only [r, hE, setIntegral_empty, bt, ite_eq_right hk, mul_zero, le_refl]
   obtain ⟨hrsum, _, hregions⟩ := Analysis.summable_general_clock_subseries
     α.coe_nonneg h.2.2.1 hC hbt.1 hbt₀ hbt.2 hr₀ hbound
   let cone : Set (ℤ × ℤ) := {j | (1 / 2 : ℝ) ≤

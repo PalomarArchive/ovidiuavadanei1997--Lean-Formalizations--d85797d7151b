@@ -92,7 +92,7 @@ theorem classical_euler_on.directional_initial_increment_bound
   let sc := {a : E₃ | ‖a - aStar‖ < ℓ ∧ ‖d a‖ ≤ L}
   let sr := {a : E₃ | ℓ ≤ ‖a - aStar‖ ∧ ‖d a‖ ≤ L}
   have hcover : (⋃ k, E k) =ᵐ[volume] sc := by
-    simpa only [E, sc, inter_assoc, setOf_and] using
+    simpa only [E, sc, inter_assoc, ofPred_and] using
       iUnion_singular_shell_inter_ae_eq aStar V hσ sc
   have hF : ‖F‖ ≤ σ 0 := Geometry.norm_le_largest_singularValue_of_frame hframe
   have hpiece (a w : E₃) : |(1 - χ (L⁻¹ • d a)) * ker (d a) (F w)| ≤

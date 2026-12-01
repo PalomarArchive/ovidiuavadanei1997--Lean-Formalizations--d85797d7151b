@@ -33,7 +33,7 @@ theorem hasDerivWithinAt_trajectory_Icc (hT : 0 ≤ T) {u : ℝ → E → E} {γ
   let U : C(Icc 0 T × E, E) :=
     ⟨fun p => u p.1.1 p.2, hu.comp_continuous (continuous_subtype_val.prodMap continuous_id)
       (fun p => ⟨p.1.2, mem_univ _⟩)⟩
-  let c : C(Icc 0 T, E) := ⟨fun s => γ s.1, hcont.restrict⟩
+  let c : C(Icc 0 T, E) := ⟨fun s => γ s.1, hcont.domRestrict⟩
   have hfix : Function.IsFixedPt (pathPicard hT U (γ 0)) c := by
     apply ContinuousMap.ext
     intro a
@@ -44,7 +44,7 @@ theorem hasDerivWithinAt_trajectory_Icc (hT : 0 ≤ T) {u : ℝ → E → E} {γ
     exact intervalIntegral.integral_congr fun s hs => by
       rw [projIcc_of_mem hT (uIcc_subset_Icc ⟨le_rfl, hT⟩ a.2 hs)]
   have hd := (trajectory_of_fixedPoint_pathPicard hT U (γ 0) hfix).2 t ht
-  exact hd.congr_of_mem (fun s hs => by simp only [projIcc_of_mem hT hs, c, ContinuousMap.coe_mk]) ht
+  exact hd.congr_of_mem (fun s hs => by rw [projIcc_of_mem hT hs]; rfl) ht
 
 /-- Distinct initial labels cannot meet under a uniformly Lipschitz velocity. -/
 theorem injective_flow_of_velocity (hT : 0 ≤ T) {u Φ : ℝ → E → E} {K : ℝ≥0}

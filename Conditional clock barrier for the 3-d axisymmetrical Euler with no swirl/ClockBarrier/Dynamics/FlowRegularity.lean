@@ -45,7 +45,7 @@ theorem contDiff_flow {t : ℝ} (ht : t ∈ Icc 0 T) : ContDiff ℝ 1 (Φ t) := 
 /-- The spatial derivative is jointly continuous in time and initial position. -/
 theorem continuous_fderiv_flow [FiniteDimensional ℝ E] :
     Continuous (fun p : Icc 0 T × E => fderiv ℝ (Φ p.1.1) p.2) := by
-  let F : E → C(Icc 0 T, E) := fun x => ⟨fun s => Φ s.1 x, (hcont x).restrict⟩
+  let F : E → C(Icc 0 T, E) := fun x => ⟨fun s => Φ s.1 x, (hcont x).domRestrict⟩
   have hF : ContDiff ℝ 1 F := contDiff_flow_paths hT hu hdiff hD hbound hcont hode hinit
   have hJ : Continuous (fun x => linearMapPath (fderiv ℝ F x)) :=
     (linearMapPathL (S := Icc 0 T) (E := E) (F := E)).continuous.comp

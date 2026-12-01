@@ -29,11 +29,11 @@ theorem map_eq_smul_of_unit_minimizer {A : E →L[ℝ] E} (hA : A.IsSymmetric)
     A x = ⟪x, A x⟫_ℝ • x := by
   have hex : IsMinOn A.reApplyInnerSelf (sphere (0 : E) ‖x‖) x := by
     intro y hy
-    simpa only [mem_setOf_eq, ContinuousLinearMap.reApplyInnerSelf_apply, RCLike.re_to_real,
+    simpa only [mem_ofPred_eq, ContinuousLinearMap.reApplyInnerSelf_apply, RCLike.re_to_real,
       real_inner_comm] using hm y ((mem_sphere_zero_iff_norm.mp hy).trans hx)
   simpa only [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply,
     RCLike.re_to_real, hx, one_pow, div_one, real_inner_comm] using
-    hA.isSelfAdjoint.eq_smul_self_of_isLocalExtrOn_real (Or.inl hex.localize)
+    hA.isSelfAdjoint.eq_smul_self_of_isLocalExtrOn_real (Or.inl hex.isLocalMinOn)
 
 /-- The last ordered eigenvalue bounds every unit Rayleigh value from below. -/
 theorem last_eigenvalue_le_unit_inner [Nontrivial E]

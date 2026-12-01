@@ -18,7 +18,7 @@ open scoped ContDiff
 local notation "Space" => EuclideanSpace ℝ (Fin 3)
 theorem field_lpNorm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (A : SmoothL2Field V) : lpNorm A.field 2 volume = ‖A.toLp‖ := by
-  rw [field_norm, toReal_eLpNorm A.memLp.aestronglyMeasurable]
+  rw [field_norm, toReal_eLpNorm]
 
 def h3ProductConstant : ℝ :=
   1+13*smoothEmbeddingConstant+4*(1+3*(sobolevConstant : ℝ))^2

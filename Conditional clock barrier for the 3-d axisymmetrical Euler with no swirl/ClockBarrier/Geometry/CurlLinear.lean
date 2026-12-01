@@ -68,6 +68,6 @@ theorem holderWith_curlLinearMap
     (hD : HolderWith H α D) :
     HolderWith (‖curlLinearMap‖₊ * H) α (fun x => curlLinearMap (D x)) := by
   simpa only [NNReal.coe_one, NNReal.rpow_one, one_mul, Function.comp_def] using
-    curlLinearMap.lipschitz.holderWith.comp hD
+    curlLinearMap.lipschitzWith.holderWith.comp hD
 
 end ClockBarrier.Geometry

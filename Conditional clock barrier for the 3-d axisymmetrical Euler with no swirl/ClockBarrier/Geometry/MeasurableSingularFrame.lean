@@ -26,7 +26,7 @@ theorem isCompact_setOf_orthonormal :
     IsCompact {v : Fin n → E | Orthonormal ℝ v} := by
   classical
   have hc : IsClosed {v : Fin n → E | Orthonormal ℝ v} := by
-    simp_rw [orthonormal_iff_ite, setOf_forall]
+    simp_rw [orthonormal_iff_ite, ofPred_forall]
     exact isClosed_iInter (fun i => isClosed_iInter (fun j =>
       isClosed_eq ((continuous_apply i).inner (continuous_apply j)) continuous_const))
   refine (isCompact_closedBall (0 : Fin n → E) 1).of_isClosed_subset hc ?_
@@ -44,9 +44,9 @@ theorem exists_measurable_gram_basis {X : Type*} [TopologicalSpace X]
       ∀ x i, (F x).adjoint (F x (b x i)) = ‖F x (b x i)‖ ^ 2 • b x i := by
   classical
   let O := {v : Fin n → E // Orthonormal ℝ v}
-  letI : CompactSpace O :=
+  let : CompactSpace O :=
     isCompact_iff_compactSpace.mp (isCompact_setOf_orthonormal (E := E) (n := n))
-  letI : Nonempty O := ⟨⟨LinearMap.IsSymmetric.id.eigenvectorBasis hn,
+  let : Nonempty O := ⟨⟨LinearMap.IsSymmetric.id.eigenvectorBasis hn,
     (LinearMap.IsSymmetric.id.eigenvectorBasis hn).orthonormal⟩⟩
   let R : Set (X × O) := {q | (∀ i, (F q.1).adjoint (F q.1 (q.2.val i)) =
     ‖F q.1 (q.2.val i)‖ ^ 2 • q.2.val i) ∧ Antitone (fun i => ‖F q.1 (q.2.val i)‖)}
@@ -55,7 +55,7 @@ theorem exists_measurable_gram_basis {X : Type*} [TopologicalSpace X]
   have hw : ∀ i, Continuous (fun q : X × O => F q.1 (q.2.val i)) :=
     fun i => (hF.comp continuous_fst).clm_apply (hv i)
   have hR : IsClosed R := by
-    simp only [R, Antitone, setOf_and, setOf_forall]
+    simp only [R, Antitone, ofPred_and, ofPred_forall]
     exact (isClosed_iInter (fun i => isClosed_eq
       ((ContinuousLinearMap.adjoint.continuous.comp (hF.comp continuous_fst)).clm_apply (hw i))
       (((hw i).norm.pow 2).smul (hv i)))).inter

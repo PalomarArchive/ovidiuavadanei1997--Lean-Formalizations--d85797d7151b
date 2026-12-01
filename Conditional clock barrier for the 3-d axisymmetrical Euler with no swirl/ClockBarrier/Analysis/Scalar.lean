@@ -178,6 +178,8 @@ theorem exists_pos_lower_bound_of_power_deriv_ge
     (ae_restrict_of_forall_mem measurableSet_Ico (fun s hs => add_nonneg (hBnonneg s hs) hC))
     (show Ioc 0 t ⊆ Ico 0 T from fun s hs => ⟨hs.1.le, hs.2.trans_lt ht.2⟩).eventuallyLE
   exact (Real.exp_le_exp.mpr (neg_le_neg hint)).trans
-    (by simpa only [intervalIntegral.integral_of_le ht.1] using hlocal)
+    (by
+      rw [intervalIntegral.integral_of_le ht.1] at hlocal
+      exact hlocal)
 
 end ClockBarrier.Analysis

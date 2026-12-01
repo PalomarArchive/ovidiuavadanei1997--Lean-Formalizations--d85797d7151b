@@ -63,7 +63,7 @@ theorem classical_euler_on.exists_orthogonal_transform
     change HolderWith (‖C‖₊ * H) α (fun x => C (D t (R.symm x)))
     simpa only [NNReal.coe_one, NNReal.rpow_one, NNReal.one_rpow, one_mul, mul_one,
       Function.comp_def] using
-      C.lipschitz.holderWith.comp ((hH' t ht).comp R.symm.isometry.lipschitz.holderWith)
+      C.lipschitzWith.holderWith.comp ((hH' t ht).comp R.symm.isometry.lipschitzWith.holderWith)
   · intro t ht
     exact R.toContinuousLinearMap.comp_memLp' ((hL t ht).comp_measurePreserving R.symm.measurePreserving)
   · intro t ht
@@ -72,7 +72,10 @@ theorem classical_euler_on.exists_orthogonal_transform
       calc
         _ = eLpNorm ((fun y => u s y - u t y) ∘ R.symm) 2 volume := by
           apply eLpNorm_congr_norm_ae
-          exact Eventually.of_forall (fun x => by rw [hv, hv, ← map_sub, R.norm_map]; rfl)
+            ((v s).continuous.sub (v t).continuous).aestronglyMeasurable
+            (((u s).continuous.sub (u t).continuous).comp R.symm.continuous).aestronglyMeasurable
+          exact Eventually.of_forall (fun x => by
+            simp only [Pi.sub_apply, Function.comp_apply, hv, ← map_sub, R.norm_map])
         _ = _ := eLpNorm_comp_measurePreserving
           ((u s).continuous.sub (u t).continuous).aestronglyMeasurable R.symm.measurePreserving
     simpa only [he] using hLt t ht

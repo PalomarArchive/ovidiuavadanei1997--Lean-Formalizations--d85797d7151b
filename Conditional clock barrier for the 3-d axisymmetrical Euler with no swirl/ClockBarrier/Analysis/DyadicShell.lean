@@ -5,7 +5,7 @@ See LICENSE for the terms governing original contributions.
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring

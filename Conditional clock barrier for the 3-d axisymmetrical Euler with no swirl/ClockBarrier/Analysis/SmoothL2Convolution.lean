@@ -41,7 +41,7 @@ theorem convolution_memLp (B : F →L[ℝ] E₃ →L[ℝ] G) (k : E₃ → F)
     MemLp (k ⋆[B, volume] (u : E₃ → E₃)) 2 volume := by
   obtain ⟨M, hM⟩ := hk.bounded_above_of_compact_support hc
   have hM0 : 0 ≤ M := (norm_nonneg (k 0)).trans (hM 0)
-  letI : IsFiniteMeasure (volume.restrict (tsupport k)) :=
+  let : IsFiniteMeasure (volume.restrict (tsupport k)) :=
     ⟨by simpa only [Measure.restrict_apply_univ] using hc.isCompact.measure_lt_top (μ := volume)⟩
   have hm : AEStronglyMeasurable (fun q : E₃ × E₃ => B (k q.1) (u (q.2-q.1)))
       ((volume.restrict (tsupport k)).prod volume) :=

@@ -160,12 +160,14 @@ theorem norm_jetLp (A : SmoothL2Field V) (n : ℕ) :
 theorem norm_jetLp_zero (A : SmoothL2Field V) : ‖A.jetLp 0‖ = ‖A.toLp‖ := by
   simp only [jetLp, toLp, Lp.norm_toLp]
   congr 1
-  exact eLpNorm_congr_norm_ae (Eventually.of_forall (fun _ => norm_iteratedFDeriv_zero))
+  exact eLpNorm_congr_norm_ae (A.integrable 0).aestronglyMeasurable
+    A.memLp.aestronglyMeasurable (Eventually.of_forall (fun _ => norm_iteratedFDeriv_zero))
 
 theorem norm_derivative_jetLp (A : SmoothL2Field V) (n : ℕ) :
     ‖A.derivative.jetLp n‖ = ‖A.jetLp (n+1)‖ := by
   simp only [jetLp, Lp.norm_toLp]
   congr 1
-  exact eLpNorm_congr_norm_ae (Eventually.of_forall (fun x => norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := A.field) (n := n) (x := x)))
+  exact eLpNorm_congr_norm_ae (A.derivative.integrable n).aestronglyMeasurable
+    (A.integrable (n+1)).aestronglyMeasurable (Eventually.of_forall (fun x => norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := A.field) (n := n) (x := x)))
 
 end ClockBarrier.Analysis.SmoothL2Field

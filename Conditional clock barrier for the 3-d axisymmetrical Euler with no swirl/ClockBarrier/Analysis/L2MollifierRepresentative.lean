@@ -67,14 +67,14 @@ theorem finite_set_integral_norm_le (f : E₃ → E₃)
     (∫ x in K, ‖f x‖ ∂(volume : Measure E₃)) ≤
       (eLpNorm f 2 ((volume : Measure E₃))).toReal * ((volume : Measure E₃) K).toReal ^ (1/2 : ℝ) := by
   have hA := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (p := (1 : ℝ≥0∞)) (q := 2)
-    (by norm_num) (hf.restrict K).1
+    (by norm_num) (hf.restrict K).aestronglyMeasurable
   norm_num only [ENNReal.toReal_one, ENNReal.toReal_ofNat, one_div, inv_one, Measure.restrict_apply_univ] at hA
   have hB : eLpNorm f 2 (((volume : Measure E₃)).restrict K) * ((volume : Measure E₃) K)^(1/2 : ℝ) ≤
       eLpNorm f 2 ((volume : Measure E₃)) * ((volume : Measure E₃) K)^(1/2 : ℝ) :=
     mul_le_mul' (eLpNorm_mono_measure f (Measure.restrict_le_self (s := K))) le_rfl
   have hfin : eLpNorm f 2 ((volume : Measure E₃)) * ((volume : Measure E₃) K) ^ (1/2 : ℝ) ≠ ⊤ := by finiteness
   have hC := ENNReal.toReal_mono hfin (hA.trans hB)
-  rw [integral_norm_eq_lintegral_enorm (hf.restrict K).1, ← eLpNorm_one_eq_lintegral_enorm]
+  rw [integral_norm_eq_lintegral_enorm (hf.restrict K).aestronglyMeasurable, ← eLpNorm_one_eq_lintegral_enorm (hf.restrict K).aestronglyMeasurable]
   convert hC using 1
   simp only [ENNReal.toReal_mul, ← ENNReal.toReal_rpow]
 

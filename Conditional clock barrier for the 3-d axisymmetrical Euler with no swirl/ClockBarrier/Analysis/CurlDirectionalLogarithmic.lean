@@ -93,7 +93,7 @@ theorem exists_directional_logarithmic_constant {α : ℝ≥0} (hα : 0 < α) :
   have hn := (directional_smooth_near_logarithmic_bound_sub ω hα hω
     hχ.continuous.measurable hχ₀ hχ₁ houter a e he).2
   have hωx (x : E₃) : ω x = curlLinearMap (D x) :=
-    ContinuousLinearMap.compLeftContinuousBounded_apply E₃ curlLinearMap D x
+    ContinuousLinearMap.compLeftContinuousBounded_apply curlLinearMap D x
   simp only [hωx] at hn
   have hf := (hfar (fun x => (hd x).differentiableAt) hα
     (by simpa only [hdf] using hK) henergy a zero_lt_one e he).2

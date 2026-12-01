@@ -48,6 +48,8 @@ theorem complexification_sobolevNorm (q s : ℕ) (f : Domain 3 → Domain q)
   apply Finset.sum_congr rfl
   intro j _
   congr 1
-  exact eLpNorm_congr_norm_ae (Filter.Eventually.of_forall (complexification_tensor_norm q j f hf))
+  exact eLpNorm_congr_norm_ae
+    (((complexify q).contDiff.comp hf).continuous_iteratedFDeriv (m := j) (by simp)).aestronglyMeasurable
+    (hf.continuous_iteratedFDeriv (m := j) (by simp)).aestronglyMeasurable (Filter.Eventually.of_forall (complexification_tensor_norm q j f hf))
 
 end ClockBarrier.Analysis.SmoothSobolev

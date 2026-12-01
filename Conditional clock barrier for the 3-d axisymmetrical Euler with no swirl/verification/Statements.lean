@@ -1,4 +1,11 @@
-import ClockBarrier
+module
+
+public import ClockBarrier
+public import ClockBarrier.Analysis.DirectionalSplit
+public import ClockBarrier.Euler.GeneralSignedInitial
+public import ClockBarrier.Geometry.HoopStretch
+
+public section
 open Set Filter MeasureTheory
 open scoped NNReal Topology InnerProductSpace BoundedContinuousFunction
 open ClockBarrier ClockBarrier.Euler ClockBarrier.Analysis
@@ -167,3 +174,5 @@ example : ∀ (α : ℝ≥0), 0 < α → α < 1 →
 #print axioms ClockBarrier.Geometry.fderiv_angular_generator_of_rotation
 #print axioms ClockBarrier.Geometry.norm_angular_generator
 #print axioms ClockBarrier.Geometry.radius_bounds_of_hoop_stretch
+
+end

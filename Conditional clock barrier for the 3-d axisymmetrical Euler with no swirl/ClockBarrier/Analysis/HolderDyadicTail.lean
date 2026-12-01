@@ -25,7 +25,7 @@ theorem summable_truncated_dyadic_holder {α : ℝ} (hα : 0 < α) :
         (by norm_num : (2 : ℝ)⁻¹ < 1) hα)
     convert! hg.comp_injective Nat.succ_injective using 1
     ext n
-    rw [if_pos ((zpow_le_one_iff_right₀ (by norm_num : (1 : ℝ) < 2)).mpr
+    rw [ite_eq_left ((zpow_le_one_iff_right₀ (by norm_num : (1 : ℝ) < 2)).mpr
       (neg_nonpos.mpr (by positivity)))]
     simp only [Function.comp_apply, Nat.succ_eq_add_one, ← Int.natCast_one,
       ← Int.natCast_add, zpow_neg, zpow_natCast, ← inv_pow,

@@ -31,15 +31,15 @@ theorem lpNorm_norm_mul_le {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGr
     {f : Space → E} {g : Space → F} {p q r : ℝ≥0∞} [ENNReal.HolderTriple p q r]
     (hf : MemLp f p volume) (hg : MemLp g q volume) :
     lpNorm (fun x => ‖f x‖ * ‖g x‖) r volume ≤ lpNorm f p volume * lpNorm g q volume := by
-  have h := eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm (p := p) (q := q) (r := r)
-    hf.aestronglyMeasurable hg.aestronglyMeasurable (fun a b => ‖a‖ * ‖b‖) 1
+  have h := eLpNorm_le_eLpNorm_mul_eLpNorm_of_norm (p := p) (q := q) (r := r)
+    (fun (a : E) (b : F) => ‖a‖ * ‖b‖) 1 (continuous_fst.norm.mul continuous_snd.norm)
+    hf.aestronglyMeasurable hg.aestronglyMeasurable
     (Filter.Eventually.of_forall fun x => by simp)
   have hr := ENNReal.toReal_mono (by finiteness [hf.eLpNorm_ne_top, hg.eLpNorm_ne_top]) h
   have hm : AEStronglyMeasurable (fun x => ‖f x‖ * ‖g x‖) volume :=
     hf.aestronglyMeasurable.norm.mul hg.aestronglyMeasurable.norm
   simpa [ENNReal.toReal_mul, ENNReal.coe_toReal, NNReal.coe_one, one_mul,
-    toReal_eLpNorm hm,
-    toReal_eLpNorm hf.aestronglyMeasurable, toReal_eLpNorm hg.aestronglyMeasurable] using hr
+    toReal_eLpNorm] using hr
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
@@ -66,6 +66,7 @@ theorem eLpNorm_six_le (f : Space → V) (hf : ContDiff ℝ ∞ f)
     _ ≤ atTop.liminf (fun n => eLpNorm (cutoffField f n) 6 volume) :=
       Lp.eLpNorm_lim_le_liminf_eLpNorm
         (fun n => (cutoffField_smooth f hf n).continuous.aestronglyMeasurable) f
+        hf.continuous.aestronglyMeasurable
         (Eventually.of_forall (cutoffField_tendsto f))
     _ ≤ atTop.liminf
         (fun n => (sobolevConstant : ℝ≥0∞)*ENNReal.ofReal ‖cutoffDerivativeLp f hf n‖) :=
@@ -75,7 +76,7 @@ theorem eLpNorm_six_le (f : Space → V) (hf : ContDiff ℝ ∞ f)
 
 theorem memLp_six (f : Space → V) (hf : ContDiff ℝ ∞ f)
     (hL : MemLp f 2 volume) (hD : MemLp (fderiv ℝ f) 2 volume) : MemLp f 6 volume :=
-  ⟨hf.continuous.aestronglyMeasurable,(eLpNorm_six_le f hf hL hD).trans_lt (by finiteness)⟩
+  (eLpNorm_six_le f hf hL hD).trans_lt (by finiteness)
 
 theorem norm_six_le (f : Space → V) (hf : ContDiff ℝ ∞ f)
     (hL : MemLp f 2 volume) (hD : MemLp (fderiv ℝ f) 2 volume) :
@@ -99,10 +100,9 @@ theorem cube_memLp {f : Space → E} (h6 : MemLp f 6 volume) :
 
 theorem cube_norm {f : Space → E} (h6 : MemLp f 6 volume) :
     lpNorm (fun x => ‖f x‖^3) 2 volume=(lpNorm f 6 volume)^3 := by
-  have he := eLpNorm_norm_rpow (μ := (volume : Measure Space)) (p := 2) f (q := 3) (by norm_num)
+  have he := eLpNorm_norm_rpow (μ := (volume : Measure Space)) (p := 2) f h6.aestronglyMeasurable (q := 3) (by norm_num)
   norm_num at he
-  rw [← toReal_eLpNorm (cube_memLp h6).aestronglyMeasurable,he,ENNReal.toReal_pow,
-    toReal_eLpNorm h6.aestronglyMeasurable]
+  simp only [← toReal_eLpNorm, he, ENNReal.toReal_pow]
 
 private theorem square_domination (a z : ℝ) (ha : 0 < a) (hz : 0 ≤ z) :
     z^2 ≤ a*z+a⁻¹*z^3 := by
@@ -168,10 +168,9 @@ theorem memLp_four {f : Space → E} (h2 : MemLp f 2 volume) (h6 : MemLp f 6 vol
 
 theorem norm_four_sq {f : Space → E} (h2 : MemLp f 2 volume) (h6 : MemLp f 6 volume) :
     (lpNorm f 4 volume)^2=lpNorm (fun x => ‖f x‖^2) 2 volume := by
-  have he := eLpNorm_norm_rpow (μ := (volume : Measure Space)) (p := 2) f (q := 2) (by norm_num)
+  have he := eLpNorm_norm_rpow (μ := (volume : Measure Space)) (p := 2) f (memLp_four h2 h6).aestronglyMeasurable (q := 2) (by norm_num)
   norm_num at he
-  rw [← toReal_eLpNorm (square_memLp h2 h6).aestronglyMeasurable,he,ENNReal.toReal_pow,
-    toReal_eLpNorm (memLp_four h2 h6).aestronglyMeasurable]
+  simp only [← toReal_eLpNorm, he, ENNReal.toReal_pow]
 
 theorem norm_four_le_two {f : Space → E} (h2 : MemLp f 2 volume) (h6 : MemLp f 6 volume)
     (a : ℝ) (ha : 0 ≤ a) (h2a : lpNorm f 2 volume ≤ a) (h6a : lpNorm f 6 volume ≤ a) :
@@ -188,8 +187,7 @@ theorem smooth_four_bound (f : Space → V) (hf : ContDiff ℝ ∞ f)
       2*(lpNorm f 2 volume+(sobolevConstant : ℝ)*lpNorm (fderiv ℝ f) 2 volume) := by
   have h6 := memLp_six f hf hL hD
   have h6b : lpNorm f 6 volume ≤ (sobolevConstant : ℝ)*lpNorm (fderiv ℝ f) 2 volume := by
-    simpa only [toReal_eLpNorm hf.continuous.aestronglyMeasurable,
-      toReal_eLpNorm hD.aestronglyMeasurable] using norm_six_le f hf hL hD
+    simpa only [toReal_eLpNorm] using norm_six_le f hf hL hD
   refine ⟨memLp_four hL h6,norm_four_le_two hL h6 _
     (add_nonneg lpNorm_nonneg (mul_nonneg sobolevConstant.coe_nonneg lpNorm_nonneg)) ?_ ?_⟩
   · exact le_add_of_nonneg_right (mul_nonneg sobolevConstant.coe_nonneg lpNorm_nonneg)
@@ -208,10 +206,10 @@ theorem smooth_product_h1 (f : Space → ℝ) (g : Space → V)
     norm_num [ENNReal.toReal_add,ENNReal.toReal_inv]⟩
   have h4f := smooth_four_bound f hf hfL hfD
   have h4g := smooth_four_bound g hg hgL hgD
-  refine ⟨h4g.1.smul h4f.1,?_⟩
+  refine ⟨h4f.1.smul h4g.1,?_⟩
   calc
     _ ≤ lpNorm (fun x => ‖f x‖*‖g x‖) 2 volume := by
-      apply lpNorm_mono_real (h4g.1.norm.mul' h4f.1.norm)
+      apply lpNorm_mono_real (h4f.1.norm.fun_mul h4g.1.norm)
       intro x
       exact (norm_smul (f x) (g x)).le
     _ ≤ lpNorm f 4 volume*lpNorm g 4 volume := lpNorm_norm_mul_le h4f.1 h4g.1

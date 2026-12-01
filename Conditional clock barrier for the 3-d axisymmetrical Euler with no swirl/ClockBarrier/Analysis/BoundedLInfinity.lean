@@ -19,7 +19,7 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 field has essential supremum equal to its actual supremum. -/
 theorem eLpNorm_top_eq_enorm_bounded {F : Type*} [NormedAddCommGroup F]
     (f : E₃ →ᵇ F) : eLpNorm f ∞ volume = ‖f‖ₑ := by
-  rw [eLpNorm_exponent_top, eLpNormEssSup_eq_essSup_enorm, f.enorm_eq_iSup_enorm]
+  rw [eLpNorm_exponent_top f.continuous.aestronglyMeasurable, eLpNormEssSup_eq_essSup_enorm, f.enorm_eq_iSup_enorm]
   exact (iSup_eq_essSup (fun {x a} ha =>
     (isOpen_lt continuous_const f.continuous.enorm).measure_ne_zero volume ⟨x, ha⟩)).symm
 

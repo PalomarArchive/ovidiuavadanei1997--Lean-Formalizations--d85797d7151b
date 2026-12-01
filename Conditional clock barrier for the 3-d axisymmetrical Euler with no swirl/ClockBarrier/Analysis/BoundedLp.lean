@@ -35,8 +35,10 @@ theorem continuous_bounded_toLp_top :
   rw [eLpNorm_congr_ae (Lp.coeFn_sub _ _)]
   rw [eLpNorm_congr_ae ((f.memLp_top (μ := volume)).coeFn_toLp.sub
     (g.memLp_top (μ := volume)).coeFn_toLp)]
-  have hb : eLpNorm (⇑f - ⇑g) ∞ volume ≤ ENNReal.ofReal ‖f - g‖ :=
-    eLpNormEssSup_le_of_ae_bound (Eventually.of_forall (fun x => (f - g).norm_coe_le_norm x))
+  have hb : eLpNorm (⇑f - ⇑g) ∞ volume ≤ ENNReal.ofReal ‖f - g‖ := by
+    rw [eLpNorm_exponent_top ((f.memLp_top (μ := volume)).aestronglyMeasurable.sub
+      (g.memLp_top (μ := volume)).aestronglyMeasurable)]
+    exact eLpNormEssSup_le_of_ae_bound (Eventually.of_forall (fun x => (f - g).norm_coe_le_norm x))
   simpa only [ENNReal.toReal_ofReal (norm_nonneg _)] using
     ENNReal.toReal_mono ENNReal.ofReal_ne_top hb
 
@@ -51,7 +53,7 @@ theorem ae_integral_lp_eq_integral_bounded [NormedSpace ℝ F] [CompleteSpace F]
   have hn (n : ℕ) : ⇑((∫ s, g s ∂ν) : Lp F 2 volume) =ᵐ[volume.restrict (Metric.ball (0 : E₃) n)]
       ⇑((∫ s, f s ∂ν) : E₃ →ᵇ F) := by
     let μ : Measure E₃ := volume.restrict (Metric.ball (0 : E₃) n)
-    haveI : IsFiniteMeasure μ := ⟨by
+    have : IsFiniteMeasure μ := ⟨by
       simpa only [μ, Measure.restrict_apply_univ] using (measure_ball_lt_top (μ := volume) (x := (0 : E₃)) (r := (n : ℝ)))⟩
     let b : (E₃ →ᵇ F) →L[ℝ] Lp F 2 μ := BoundedContinuousFunction.toLp 2 μ ℝ
     let r : Lp F 2 volume →L[ℝ] Lp F 2 μ :=

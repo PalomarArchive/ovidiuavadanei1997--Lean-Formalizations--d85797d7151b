@@ -75,10 +75,10 @@ theorem integral_cutoff_eq_far_add_annulus (hf : Integrable f μ)
       (fun x hx => by simp only [hinner x hx.2, zero_mul])
   have hfar : (∫ x in {x | d x ≤ b}ᶜ, χ x * f x ∂μ) =
       ∫ x in {x | b < d x}, f x ∂μ := by
-    simpa only [compl_setOf, not_le] using
+    simpa only [compl_ofPred, not_le] using
       setIntegral_congr_fun (measurableSet_lt measurable_const hd)
         (fun x hx => by simp only [houter x hx, one_mul])
   rw [hz, zero_add, hfar] at he
-  simpa only [Set.sdiff_eq, compl_setOf, not_le, setOf_and, inter_comm, add_comm] using he.symm
+  simpa only [Set.sdiff_eq, compl_ofPred, not_le, ofPred_and, inter_comm, add_comm] using he.symm
 
 end ClockBarrier.Analysis

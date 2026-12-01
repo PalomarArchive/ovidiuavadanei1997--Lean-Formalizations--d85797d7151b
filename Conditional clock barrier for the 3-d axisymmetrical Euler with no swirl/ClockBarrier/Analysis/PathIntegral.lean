@@ -114,14 +114,14 @@ theorem norm_pathVolterra_pow_le (hT : 0 ≤ T) (A : C(Icc 0 T, E →L[ℝ] E)) 
 /-- The Neumann series of a Volterra operator converges on every compact time interval. -/
 theorem summable_pathVolterra_pow (hT : 0 ≤ T) (A : C(Icc 0 T, E →L[ℝ] E)) :
     Summable (fun n : ℕ => pathVolterra hT A ^ n) := by
-  letI : NormedRing (C(Icc 0 T, E) →L[ℝ] C(Icc 0 T, E)) := ContinuousLinearMap.toNormedRing
+  let : NormedRing (C(Icc 0 T, E) →L[ℝ] C(Icc 0 T, E)) := ContinuousLinearMap.toNormedRing
   exact Summable.of_norm_bounded (Real.summable_pow_div_factorial (‖A‖ * T))
     (norm_pathVolterra_pow_le hT A)
 
 /-- The linearized path equation is invertible without a short-time restriction. -/
 theorem isInvertible_id_sub_pathVolterra (hT : 0 ≤ T) (A : C(Icc 0 T, E →L[ℝ] E)) :
     (ContinuousLinearMap.id ℝ C(Icc 0 T, E) - pathVolterra hT A).IsInvertible := by
-  letI : NormedRing (C(Icc 0 T, E) →L[ℝ] C(Icc 0 T, E)) := ContinuousLinearMap.toNormedRing
+  let : NormedRing (C(Icc 0 T, E) →L[ℝ] C(Icc 0 T, E)) := ContinuousLinearMap.toNormedRing
   have h := summable_pathVolterra_pow hT A
   exact ContinuousLinearMap.IsInvertible.of_inverse h.one_sub_mul_tsum_pow h.tsum_pow_mul_one_sub
 

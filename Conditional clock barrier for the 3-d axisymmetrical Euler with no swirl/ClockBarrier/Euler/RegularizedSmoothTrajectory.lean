@@ -46,7 +46,7 @@ theorem smooth_lift {n : ℕ} {T : ℝ} (hT : 0 ≤ T) (A : SmoothL2Field E₃)
       ∀ m, ∀ t ∈ Icc 0 T,
         HasDerivAt (fun s => (V s).jetLp m) ((smoothRhs n (V t)).jetLp m) t := by
   let v : ℝ → L2 := fun t => u (projIcc 0 T hT t)
-  have hv : Continuous v := hcont.restrict.comp continuous_projIcc
+  have hv : Continuous v := hcont.domRestrict.comp continuous_projIcc
   have he (t : ℝ) (ht : t ∈ Icc 0 T) : v t = u t := by
     simp only [v, projIcc_of_mem hT ht]
   let f : ℝ → L2 := fun t => -advection n (v t) (v t)

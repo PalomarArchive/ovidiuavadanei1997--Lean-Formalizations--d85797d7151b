@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import time
 
@@ -20,12 +21,37 @@ def require_local_directory(path):
         path = path.parent
 
 
-def run_checks(args, result, output):
-    result['source'] = check()
+def open_output(path):
+    """Create a regular output file without following a final-component symlink."""
+    require_local_directory(path.parent)
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise RuntimeError(f'Output must be a regular, non-symlink file: {path.name}')
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o644)
+    if not stat.S_ISREG(os.fstat(fd).st_mode):
+        os.close(fd)
+        raise RuntimeError(f'Output must be a regular file: {path.name}')
+    os.ftruncate(fd, 0)
+    return os.fdopen(fd, 'w')
+
+
+def write_json(path, value):
+    with open_output(path) as stream:
+        json.dump(value, stream, indent=2)
+        stream.write('\n')
+
+
+def clean_environment():
     env = dict(os.environ)
     for key in ['LEAN_PATH', 'LEAN_SRC_PATH', 'LAKE_PACKAGES_DIR', 'LAKE_HOME',
-                'ELAN_TOOLCHAIN', 'LEAN_SYSROOT']:
+                'ELAN_TOOLCHAIN', 'LEAN_SYSROOT', 'COMPARATOR_BWRAP', 'LAKE_CHECK_EXPORT',
+                'GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE',
+                'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES']:
         env.pop(key, None)
+    return env
+
+
+def checked_environment():
+    env = clean_environment()
     require_local_directory(ROOT / '.lake/build')
     manifest = json.loads((ROOT / 'lake-manifest.json').read_text())
     for package in manifest['packages']:
@@ -37,32 +63,51 @@ def run_checks(args, result, output):
             raise RuntimeError(f'Dependency revision mismatch: {package["name"]}')
         subprocess.run(['git', '-C', str(path), 'diff', '--quiet', 'HEAD', '--'],
                        env=env, check=True)
+        if subprocess.check_output(['git', '-C', str(path), 'ls-files', '--others',
+                                    '--exclude-standard'], env=env, text=True).strip():
+            raise RuntimeError(f'Untracked dependency sources: {package["name"]}')
+    return env
+
+
+def run_checks(args, result, output):
+    result['source'] = check()
+    env = checked_environment()
     lock = json.loads((ROOT / 'verification/source-lock.json').read_text())
     commands = []
     if not args.skip_build:
         commands.append(('build', ['lake', '--no-cache', '--wfail', 'build', *lock['modules']]))
     commands.extend([
+        ('challenge', ['lake', '--no-cache', 'build', 'Challenge']),
+        ('solution', ['lake', '--no-cache', '--wfail', 'build', 'Solution']),
         ('exact-types-and-axioms', ['lake', '--no-cache', 'env', 'lean',
                                   '-DwarningAsError=true', 'verification/Statements.lean']),
+        ('definition-equations-and-axioms', ['lake', '--no-cache', 'env', 'lean',
+                                           '-DwarningAsError=true', 'verification/DefinitionEquations.lean']),
         ('kernel-replay', ['lake', '--no-cache', 'env', 'lean', '--run',
                            'verification/Replay.lean', *lock['modules']]),
     ])
     for name, command in commands:
         print(f'Running {name}; output: .verification/{name}.log', flush=True)
         start = time.monotonic()
-        with (output / f'{name}.log').open('w') as log:
+        with open_output(output / f'{name}.log') as log:
             done = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
         step = {'name': name, 'exit_code': done.returncode,
                 'seconds': round(time.monotonic() - start, 3)}
         result['steps'].append(step)
         text = (output / f'{name}.log').read_text()
         if done.returncode:
-            (output / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+            write_json(output / 'result.json', result)
             raise RuntimeError(f'{name} failed; see .verification/{name}.log')
-        if name == 'exact-types-and-axioms':
+        if name == 'challenge':
+            warnings = [line for line in text.splitlines() if line.startswith('warning:')]
+            if len(warnings) != 9 or any('declaration uses `sorry`' not in line for line in warnings):
+                raise RuntimeError('Challenge must report exactly its nine deliberate proof holes')
+            step['deliberate_target_holes'] = 9
+        elif name in {'exact-types-and-axioms', 'definition-equations-and-axioms'}:
             closures = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text, re.S)
             closures += [(n, '') for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
-            expected = set(lock['axiom_exports'])
+            expected = set(lock['axiom_exports'] if name == 'exact-types-and-axioms'
+                           else lock['definition_axiom_exports'])
             if {n for n, _ in closures} != expected or len(closures) != len(expected):
                 raise RuntimeError('Incomplete or duplicate axiom audit output')
             for theorem, axioms in closures:
@@ -82,7 +127,7 @@ def run_checks(args, result, output):
                 raise RuntimeError('Incomplete proof route audit')
         print(f'{name}: PASS ({step["seconds"]} seconds)', flush=True)
     result['status'] = 'PASS'
-    (output / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+    write_json(output / 'result.json', result)
     print('VERIFICATION PASS; details in .verification/result.json', flush=True)
 
 
@@ -96,12 +141,12 @@ def main():
     output.mkdir(exist_ok=True)
     result = {'status': 'RUNNING', 'steps': []}
     path = output / 'result.json'
-    path.write_text(json.dumps(result, indent=2) + '\n')
+    write_json(path, result)
     try:
         run_checks(args, result, output)
     except BaseException as exc:
         result.update(status='FAIL', error=str(exc))
-        path.write_text(json.dumps(result, indent=2) + '\n')
+        write_json(path, result)
         raise
 
 

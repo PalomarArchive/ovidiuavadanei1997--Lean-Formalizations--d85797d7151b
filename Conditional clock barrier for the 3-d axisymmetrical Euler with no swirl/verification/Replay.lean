@@ -1,7 +1,11 @@
-import Lean.CoreM
-import Lean.Replay
-import Lean.Util.FoldConsts
-import Lean.Compiler.Old
+module
+
+public import Lean.CoreM
+public import Lean.Replay
+public import Lean.Util.FoldConsts
+public import Lean.Compiler.Old
+
+public section
 open Lean
 
 unsafe def replayProjectModule (module : Name) : IO Nat := do
@@ -42,8 +46,8 @@ unsafe def replayProjectModule (module : Name) : IO Nat := do
       IO.println s!"SKIP_COMPILER_RECURSION_ARTIFACT {name} safe_parent={parent}"
     else
       constants := constants.insert name ci
-  let result ← env.replay constants
-  result.freeRegions
+  let result ← env.toKernelEnv.replay constants
+  (Environment.ofKernelEnv result).freeRegions
   return constants.size
 
 unsafe def moduleConstants (module : Name) : IO (Array ConstantInfo) := do
@@ -101,3 +105,5 @@ unsafe def main (args : List String) : IO UInt32 := do
     IO.println s!"OLD_ROUTE_ABSENT {root} -> {target}"
   IO.println s!"KERNEL_REPLAY_OK modules={args.length} constants={total}"
   return 0
+
+end

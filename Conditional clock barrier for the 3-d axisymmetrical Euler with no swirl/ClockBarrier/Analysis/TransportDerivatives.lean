@@ -41,8 +41,7 @@ theorem directional_transport_commutator (a : V) (b : V → V) (f : V → W)
   have hdT := congrArg (fun L : V →L[ℝ] W => L a) (hdf.clm_apply hdb).fderiv
   have hdA := congrArg (fun L : V →L[ℝ] W => L (b x))
     (hdf.clm_apply (hasFDerivAt_const a x)).fderiv
-  have hs := (hf.contDiffAt (x := x)).isSymmSndFDerivAt (by simpa using
-    (ENat.natCast_le_of_coe_top_le_withTop (N := (∞ : ℕ∞ω)) le_rfl 2)) a (b x)
+  have hs := (hf.contDiffAt (x := x)).isSymmSndFDerivAt (by simp) a (b x)
   change fderiv ℝ (transport b f) x a = _ at hdT
   change fderiv ℝ (directionalDerivative a f) x (b x) = _ at hdA
   change fderiv ℝ (transport b f) x a =

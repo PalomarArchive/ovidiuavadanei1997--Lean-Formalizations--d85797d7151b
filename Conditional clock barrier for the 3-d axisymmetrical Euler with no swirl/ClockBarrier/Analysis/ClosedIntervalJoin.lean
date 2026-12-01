@@ -17,14 +17,14 @@ def joinTime {X : Type*} (S : ℝ) (f g : ℝ → X) (t : ℝ) : X :=
   if t ≤ S then f t else g (t-S)
 
 theorem joinTime_left {X : Type*} (S : ℝ) (f g : ℝ → X) {t : ℝ} (ht : t ≤ S) :
-    joinTime S f g t = f t := if_pos ht
+    joinTime S f g t = f t := ite_eq_left ht
 
 theorem joinTime_right {X : Type*} (S : ℝ) (f g : ℝ → X) (he : f S = g 0)
     {t : ℝ} (ht : S ≤ t) : joinTime S f g t = g (t-S) := by
   rcases ht.eq_or_lt with h | h
   · subst t
-    simp only [joinTime, le_refl, if_true, sub_self, he]
-  · exact if_neg (not_le.mpr h)
+    simp only [joinTime, le_refl, ite_true, sub_self, he]
+  · exact ite_eq_right (not_le.mpr h)
 
 theorem joinTime_comp {X Y : Type*} (H : X → Y) (S : ℝ) (f g : ℝ → X) (t : ℝ) :
     H (joinTime S f g t) = joinTime S (H ∘ f) (H ∘ g) t := by

@@ -46,7 +46,7 @@ theorem wordField_field (A : SmoothL2Field V) {n : ℕ} (w : Fin n → Fin 3) :
     change fderiv ℝ (wordField A (Fin.tail w)).field x (axis (w 0)) = _
     rw [ih]
     have h := (A.smooth.differentiable_iteratedFDeriv
-      (show (n : ℕ∞ω) < (∞ : ℕ∞ω) by exact_mod_cast ENat.coe_lt_top n) x).iteratedFDeriv_succ_apply_left' (m := axis ∘ w)
+      (show (n : ℕ∞ω) < (∞ : ℕ∞ω) by exact_mod_cast ENat.natCast_lt_top n) x).iteratedFDeriv_succ_apply_left' (m := axis ∘ w)
     change fderiv ℝ (fun y => iteratedFDeriv ℝ n A.field y
       (fun j => axis (w j.succ))) x (axis (w 0)) =
         iteratedFDeriv ℝ (n+1) A.field x (fun j => axis (w j))
@@ -79,7 +79,7 @@ theorem wordField_toLp_norm_le (A : SmoothL2Field V) {n : ℕ} (w : Fin n → Fi
   rw [Lp.norm_def,eLpNorm_congr_ae (wordField A w).toLp_ae,
     norm_jetLp]
   apply ENNReal.toReal_mono (A.integrable n).eLpNorm_ne_top
-  apply eLpNorm_mono
+  apply eLpNorm_mono (wordField A w).memLp.aestronglyMeasurable
   intro x
   rw [wordField_field]
   have h := (iteratedFDeriv ℝ n A.field x).le_opNorm (fun i => axis (w i))

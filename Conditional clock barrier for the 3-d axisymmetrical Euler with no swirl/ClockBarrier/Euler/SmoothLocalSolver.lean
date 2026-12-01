@@ -27,7 +27,7 @@ theorem exists_smooth_local (A : SmoothL2Field Space) (hA : A.toLp ∈ solenoida
   let T := regularizedTime A
   have hT : 0 ≤ T := (regularizedTime_pos A).le
   let K := Icc (0 : ℝ) T
-  letI : Nonempty K := ⟨⟨0, le_rfl, hT⟩⟩
+  let : Nonempty K := ⟨⟨0, le_rfl, hT⟩⟩
   obtain ⟨U, hU⟩ := exists_smooth_family_uniform A hA
   have hc k := (hU k).2.1
   have hd k := (hU k).2.2.1

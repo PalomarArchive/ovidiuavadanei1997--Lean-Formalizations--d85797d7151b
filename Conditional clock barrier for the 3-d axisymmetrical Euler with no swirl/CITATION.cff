@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this formalization and the accompanying paper."
 type: software
 title: "Conditional Euler clock barrier: Lean formalization"
-version: 0.1.0
+version: 0.2.0-rc1
 license: Apache-2.0
 authors:
   - family-names: Avadanei

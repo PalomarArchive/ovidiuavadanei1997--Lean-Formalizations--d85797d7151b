@@ -20,7 +20,7 @@ theorem volume_singular_coordinate_plane (aStar : E₃) (V : E₃ ≃ₗᵢ[ℝ]
   have hm := V.symm.measurePreserving.comp (measurePreserving_add_right volume (-aStar))
   have hp := hm.measure_preimage (s := {a : E₃ | a i = 0})
     (isClosed_eq (EuclideanSpace.proj i).continuous continuous_const).measurableSet.nullMeasurableSet
-  simpa only [Function.comp_apply, Set.preimage_setOf_eq, sub_eq_add_neg,
+  simpa only [Function.comp_apply, Set.preimage_ofPred_eq, sub_eq_add_neg,
     volume_coordinate_plane i 0] using hp
 
 /-- Almost every label avoids all three rotated affine coordinate planes. -/

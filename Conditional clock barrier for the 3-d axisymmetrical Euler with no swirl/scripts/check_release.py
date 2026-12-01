@@ -12,6 +12,69 @@ from lean_source import code, code_hash, sha256
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def has_module_header(text):
+    """Skip ordinary nested comments, but never a documentation command."""
+    i = 0
+    while i < len(text):
+        if text[i].isspace():
+            i += 1
+        elif text.startswith('--', i):
+            j = text.find('\n', i)
+            i = len(text) if j == -1 else j + 1
+        elif text.startswith(('/--', '/-!'), i):
+            return False
+        elif text.startswith('/-', i):
+            depth = 1
+            i += 2
+            while i < len(text) and depth:
+                if text.startswith('/-', i):
+                    depth += 1
+                    i += 2
+                elif text.startswith('-/', i):
+                    depth -= 1
+                    i += 2
+                else:
+                    i += 1
+            if depth:
+                return False
+        else:
+            return re.match(r'module\b', text[i:]) is not None
+    return False
+
+
+def check_comparison_surface(root, lock):
+    """Check the deliberate Challenge holes and prevent definition exemptions."""
+    problems = []
+    config = json.loads((root / 'comparator.json').read_text())
+    expected = lock['comparison_theorems']
+    if (config.get('challenge_module'), config.get('solution_module')) != ('Challenge', 'Solution'):
+        problems.append('comparison module names')
+    if set(config.get('theorem_names', [])) != set(expected) or len(config['theorem_names']) != 9:
+        problems.append('comparison theorem inventory')
+    # In Lake Comparator, definition_names exempts bodies from comparison.
+    # Our literal definitions must instead be checked through theorem type closures.
+    if config.get('definition_names', []) != []:
+        problems.append('comparison must not exempt definition bodies')
+    if set(config.get('permitted_axioms', [])) != {'propext', 'Classical.choice', 'Quot.sound'}:
+        problems.append('comparison axiom allowlist')
+    if set(config) - {'challenge_module', 'solution_module', 'theorem_names',
+                     'definition_names', 'permitted_axioms', 'enable_nanoda'}:
+        problems.append('unsupported comparison configuration key')
+    text = (root / 'Challenge.lean').read_text()
+    body = code(text)
+    if len(text.splitlines()) > 1000 or len(text.encode()) > 102400:
+        problems.append('Challenge size limit')
+    if re.findall(r'^\s*(?:public\s+)?import\s+(\S+)', body, re.M) != ['Mathlib']:
+        problems.append('Challenge must import only Mathlib')
+    if len(re.findall(r'\bsorry\b', body)) != 9 or len(re.findall(r':= by\s+sorry\b', body)) != 9:
+        problems.append('Challenge must have exactly nine deliberate target holes')
+    if re.search(r'\b(?:axiom|admit|unsafe|partial|native_decide)\b', body):
+        problems.append('forbidden Challenge construct')
+    if code((root / 'Solution.lean').read_text()).split() != ['module', 'public', 'import', 'ClockBarrier']:
+        problems.append('Solution must only export the proved production library')
+    return problems
+
+
 def check(root=ROOT):
     lock = json.loads((root / 'verification/source-lock.json').read_text())
     problems = []
@@ -33,6 +96,13 @@ def check(root=ROOT):
         rel = p.relative_to(root)
         if p.is_symlink():
             problems.append(f'symlink: {rel}')
+        if p.is_file() and p.suffix == '.lean':
+            text = p.read_text()
+            if not has_module_header(text):
+                problems.append(f'module header: {rel}')
+            if len(text.splitlines()) > 10000:
+                problems.append(f'Lean file line limit: {rel}')
+    problems.extend(check_comparison_surface(root, lock))
     sources = sorted([root / 'ClockBarrier.lean', *root.glob('ClockBarrier/**/*.lean')])
     modules = {str(p.relative_to(root).with_suffix('')).replace('/', '.') for p in sources}
     if modules != set(lock['modules']):
@@ -65,7 +135,7 @@ def check(root=ROOT):
                          r'gh[pousr]_[A-Za-z0-9]{30,}|AKIA[A-Z0-9]{16}')
     for name in expected:
         p = root / name
-        if p.suffix not in {'.lean', '.md', '.json', '.toml', '.cff', '.py'}:
+        if p.suffix not in {'.lean', '.md', '.json', '.toml', '.cff', '.py', '.yaml', '.yml'}:
             continue
         text = p.read_text()
         # The checker contains patterns, not personal paths or credentials.

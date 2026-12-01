@@ -32,7 +32,7 @@ theorem integrableOn_axisClockBlock_of_continuous
   have hi : IntegrableOn f (Metric.closedBall (!₂[0, 0, z] : E₃) ℓ.val) :=
     hf.continuousOn.integrableOn_compact (isCompact_closedBall _ _)
   exact hi.mono_set (fun a ha => by
-    simpa only [Metric.mem_closedBall, dist_eq_norm, mem_setOf_eq] using ha.1.2)
+    simpa only [Metric.mem_closedBall, dist_eq_norm, mem_ofPred_eq] using ha.1.2)
 
 /-- Summable absolute block integrals establish integrability and the genuine sum
 of block integrals over the entire clock-local region. -/
@@ -106,10 +106,10 @@ theorem integrableOn_axisClockKernel_of_cusp
     · calc
         _ = ∫ a in axisClockBlock Φ J z L ℓ p.1 p.2, ‖ω₀ a‖ :=
           setIntegral_congr_set (axisClockBlock_ae_eq_inter_strict Φ J z L ℓ p.1 p.2).symm
-        _ ≤ _ := by simpa only [if_pos hp] using hmass p
+        _ ≤ _ := by simpa only [ite_eq_left hp] using hmass p
     · have he : axisClockBlock Φ J z L ℓ p.1 p.2 = ∅ :=
         axisClockBlock_eq_empty_of_lt_scale (lt_of_not_ge hp)
-      simp only [s, he, empty_inter, setIntegral_empty, if_neg hp, mul_zero, zero_mul, le_refl]
+      simp only [s, he, empty_inter, setIntegral_empty, ite_eq_right hp, mul_zero, zero_mul, le_refl]
   obtain ⟨hi, hbound⟩ := integrableOn_axis_driver_of_cusp
     (r := fun a => Real.sqrt ((Φ a 0)^2 + (Φ a 1)^2))
     (z := fun a => Φ a 2 - Φ !₂[0, 0, z] 2) (d := fun a => ‖Φ a - Φ !₂[0, 0, z]‖)

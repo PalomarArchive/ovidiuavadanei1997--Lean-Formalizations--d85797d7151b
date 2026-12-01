@@ -38,7 +38,7 @@ theorem convolution_l2_bound (B : F →L[ℝ] E₃ →L[ℝ] G) (k : E₃ → F)
     (eLpNorm (k ⋆[B, volume] (u : E₃ → E₃)) 2 volume).toReal ≤
       ((volume.real (tsupport k) * ‖B‖) * M) * ‖u‖ := by
   have hM0 : 0 ≤ M := (norm_nonneg (k 0)).trans (hM 0)
-  letI : IsFiniteMeasure (volume.restrict (tsupport k)) :=
+  let : IsFiniteMeasure (volume.restrict (tsupport k)) :=
     ⟨by simpa only [Measure.restrict_apply_univ] using hc.isCompact.measure_lt_top (μ := volume)⟩
   have hm : AEStronglyMeasurable (fun q : E₃ × E₃ => B (k q.1) (u (q.2-q.1)))
       ((volume.restrict (tsupport k)).prod volume) :=
@@ -74,7 +74,10 @@ theorem iteratedFDeriv_convolution_l2_bounded (m : ℕ)
     refine ⟨((volume.real (tsupport k) * ‖B‖) * M), by positivity, fun u => ?_⟩
     have hn : eLpNorm (iteratedFDeriv ℝ 0 (k ⋆[B, volume] (u : E₃ → E₃))) 2 volume =
         eLpNorm (k ⋆[B, volume] (u : E₃ → E₃)) 2 volume :=
-      eLpNorm_congr_norm_ae (Eventually.of_forall (fun _ => norm_iteratedFDeriv_zero))
+      eLpNorm_congr_norm_ae
+        ((hc.contDiff_convolution_left B hk ((Lp.memLp u).locallyIntegrable (by norm_num))).continuous_iteratedFDeriv (m := 0) (by simp)).aestronglyMeasurable
+        (hc.contDiff_convolution_left B hk ((Lp.memLp u).locallyIntegrable (by norm_num))).continuous.aestronglyMeasurable
+        (Eventually.of_forall (fun _ => norm_iteratedFDeriv_zero))
     simpa only [hn] using convolution_l2_bound B k hk.continuous hc M hM u
   | succ m ih =>
     obtain ⟨C, hC, hb⟩ := ih (B.precompL E₃) (fderiv ℝ k)
@@ -86,7 +89,10 @@ theorem iteratedFDeriv_convolution_l2_bounded (m : ℕ)
         ((Lp.memLp u).locallyIntegrable (by norm_num)) x).fderiv)
     have hn : eLpNorm (iteratedFDeriv ℝ (m+1) (k ⋆[B, volume] (u : E₃ → E₃))) 2 volume =
         eLpNorm (iteratedFDeriv ℝ m (fderiv ℝ (k ⋆[B, volume] (u : E₃ → E₃)))) 2 volume :=
-      eLpNorm_congr_norm_ae (Eventually.of_forall (fun x =>
+      eLpNorm_congr_norm_ae
+        ((hc.contDiff_convolution_left B hk ((Lp.memLp u).locallyIntegrable (by norm_num))).continuous_iteratedFDeriv (m := m+1) (by simp)).aestronglyMeasurable
+        (((hc.contDiff_convolution_left B hk ((Lp.memLp u).locallyIntegrable (by norm_num))).fderiv_right (m := ∞) (by simp)).continuous_iteratedFDeriv (m := m) (by simp)).aestronglyMeasurable
+        (Eventually.of_forall (fun x =>
         (norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := k ⋆[B, volume] (u : E₃ → E₃))
           (n := m) (x := x)).symm))
     simpa only [hn, he] using hb u

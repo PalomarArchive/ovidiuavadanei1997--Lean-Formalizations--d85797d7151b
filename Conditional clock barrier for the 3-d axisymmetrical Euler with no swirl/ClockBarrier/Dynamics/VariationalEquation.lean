@@ -68,7 +68,7 @@ theorem hasDerivWithinAt_fderiv_flow (hT : 0 ≤ T)
     (x : E) {t : ℝ} (ht : t ∈ Icc 0 T) :
     HasDerivWithinAt (fun s => fderiv ℝ (Φ s) x)
       ((fderiv ℝ (u t) (Φ t x)).comp (fderiv ℝ (Φ t) x)) (Icc 0 T) t := by
-  let F : E → C(Icc 0 T, E) := fun y => ⟨fun s => Φ s.1 y, (hcont y).restrict⟩
+  let F : E → C(Icc 0 T, E) := fun y => ⟨fun s => Φ s.1 y, (hcont y).domRestrict⟩
   let U : C(Icc 0 T × E, E) :=
     ⟨fun p => u p.1.1 p.2, hu.comp_continuous (continuous_subtype_val.prodMap continuous_id)
       (fun p => ⟨p.1.2, mem_univ _⟩)⟩
@@ -97,6 +97,7 @@ theorem hasDerivWithinAt_fderiv_flow (hT : 0 ≤ T)
     (pathSuperposition D (F x)) (fderiv ℝ F x) hB ht
   have hd' := hd.congr_of_mem (f₁ := fun s => fderiv ℝ (Φ s) x)
     (fun s hs => by simpa only [projIcc_of_mem hT hs] using hfd ⟨s, hs⟩) ht
-  simpa only [← hfd ⟨t, ht⟩, pathSuperposition, D, F, ContinuousMap.coe_mk] using hd'
+  rw [← hfd ⟨t, ht⟩] at hd'
+  exact hd'
 
 end ClockBarrier.Dynamics

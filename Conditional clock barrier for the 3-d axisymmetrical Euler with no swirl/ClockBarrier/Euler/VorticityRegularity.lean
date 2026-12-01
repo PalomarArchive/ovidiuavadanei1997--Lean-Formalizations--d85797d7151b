@@ -82,7 +82,7 @@ theorem classical_euler_on.continuous_vorticity_lifespan
       vorticity (u q.1.val) (h.cartesian_partials q.1.val q.1.property) q.2) := by
   obtain ⟨W, hW, heq, _⟩ := h.exists_boundedContinuous_vorticity
   have hc : Continuous (fun q : {t : ℝ // t ∈ Ico 0 T} × E₃ => W q.1.val q.2) :=
-    continuous_eval.comp ((hW.restrict.comp continuous_fst).prodMk continuous_snd)
+    continuous_eval.comp ((hW.domRestrict.comp continuous_fst).prodMk continuous_snd)
   exact hc.congr (fun q => heq q.1.val q.1.property q.2)
 
 /-- The named vorticity has compact-time uniform spatial Hölder bounds. -/

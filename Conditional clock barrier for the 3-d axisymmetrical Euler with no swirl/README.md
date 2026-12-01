@@ -1,5 +1,11 @@
 # Conditional Euler clock barrier
 
+[![Build and audit](https://github.com/ovidiuavadanei1997/Lean-Formalizations/actions/workflows/clock-barrier-build.yml/badge.svg)](https://github.com/ovidiuavadanei1997/Lean-Formalizations/actions/workflows/clock-barrier-build.yml)
+[![Comparator and kernels](https://github.com/ovidiuavadanei1997/Lean-Formalizations/actions/workflows/clock-barrier-comparator.yml/badge.svg)](https://github.com/ovidiuavadanei1997/Lean-Formalizations/actions/workflows/clock-barrier-comparator.yml)
+
+Palomar candidate **0.2.0-rc1**. The manual Linux workflows are prepared;
+their results are pending until they run on the uploaded commit.
+
 A Lean formalization of Ovidiu-Neculai Avadanei's
 [*A conditional Lagrangian clock barrier at the C¹,⅓ threshold for axisymmetric
 Euler without swirl*](https://arxiv.org/abs/2605.31587v3).
@@ -15,6 +21,11 @@ The 405 production modules contain no admitted proofs or custom axioms.
 All nine principal exported theorem statements are proved. Their checked axiom
 closures use only `propext`, `Classical.choice` and `Quot.sound`.
 The Lorentz-space comparison remark is outside scope.
+
+The separate [Challenge](Challenge.lean) contains nine deliberate comparison
+proof holes; they are excluded from the proved library and from the metadata's
+unresolved-proof count. Its definitions and helpers have no holes. See the
+[Palomar guide](docs/PALOMAR.md) for the exact comparison scope and manual CI.
 
 ## Build and verify
 
@@ -32,7 +43,8 @@ python3 scripts/verify.py
 The first command fetches the pinned dependency sources and obtains Mathlib's
 compiled cache. Downloading dependencies requires network access. Verification
 then builds every production module with warnings treated as errors, checks
-the nine exact theorem types, audits 37 axiom closures, replays every production
+the nine exact theorem types, checks eight complete defining equations, audits 37 theorem and eight definition
+axiom closures, replays every production
 module through Lean's kernel, and checks ten expected compiled proof paths and
 six excluded alternatives. Logs and machine-readable results are written to
 `.verification/`. Kernel replay takes longer than an incremental build.
@@ -57,10 +69,19 @@ build of this exact tree, `python3 scripts/verify.py --skip-build` runs the
 remaining checks. Dependency directories must be independent checkouts,
 not symlinks into another project. See [verification details](docs/VERIFICATION.md).
 
+The manual workflows also validate `formalization.yaml` against the bundled,
+pinned v0.4 schema. To reproduce that additional check locally:
+
+```sh
+python3 -m venv .verification/metadata-venv
+.verification/metadata-venv/bin/pip install -r scripts/metadata-requirements.txt
+.verification/metadata-venv/bin/python scripts/check_metadata.py
+```
+
 ## Pinned environment
 
-- Lean: `leanprover/lean4:v4.32.1`, in [lean-toolchain](lean-toolchain).
-- Mathlib: `520045ab14e26149ee970e2e617ca04b09bde5d6`.
+- Lean: `leanprover/lean4:v4.35.0-rc2`, in [lean-toolchain](lean-toolchain).
+- Mathlib: `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 - All transitive revisions: [lake-manifest.json](lake-manifest.json).
 - Source inventory and hashes: [source-lock.json](verification/source-lock.json).
 - Paper version and archive hashes: [paper-source.json](verification/paper-source.json).
