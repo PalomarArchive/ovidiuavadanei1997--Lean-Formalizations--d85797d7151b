@@ -18,12 +18,20 @@ by `Solution`; production modules never import this Challenge.
 
 @[expose] public section
 
+-- Match the normed-space instance used by the production statement imports.
+attribute [local instance 1100] instPolynormableSpace
+
 open Set Filter MeasureTheory
 open scoped Topology NNReal ENNReal InnerProductSpace BoundedContinuousFunction
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "E₂" => EuclideanSpace ℝ (Fin 2)
 
+-- The source definitions live in separate modules. Reset only Lean's transient
+-- auxiliary-proof cache at those boundaries to preserve generated proof names.
+
 namespace ClockBarrier.Euler
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 /-- Complete definition or proved helper: `ClockBarrier.Euler.classical_euler_on`. -/
 def classical_euler_on (α : ℝ≥0) (T : ℝ)
@@ -50,6 +58,8 @@ end ClockBarrier.Euler
 
 namespace ClockBarrier.Euler
 
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
 /-- Complete definition or proved helper: `ClockBarrier.Euler.axisymmetric_no_swirl`. -/
 def axisymmetric_no_swirl (f : E₃ → E₃) : Prop :=
   ∃ v w : ℝ → ℝ → ℝ, ∀ r : ℝ, 0 ≤ r → ∀ θ z : ℝ,
@@ -60,6 +70,8 @@ end ClockBarrier.Euler
 
 namespace ClockBarrier.Euler
 
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
 /-- Complete definition or proved helper: `ClockBarrier.Euler.z_reflection_symmetric`. -/
 def z_reflection_symmetric (f : E₃ → E₃) : Prop :=
   ∀ x : E₃, f !₂[x 0, x 1, -x 2] = !₂[f x 0, f x 1, -f x 2]
@@ -67,6 +79,8 @@ def z_reflection_symmetric (f : E₃ → E₃) : Prop :=
 end ClockBarrier.Euler
 
 namespace ClockBarrier.Euler
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 /-- Complete definition or proved helper: `ClockBarrier.Euler.axisDyadicBlock`. -/
 def axisDyadicBlock (J : {j : ℝ // 0 < j}) (z : ℝ) (k n : ℤ) : Set E₃ :=
@@ -78,6 +92,8 @@ end ClockBarrier.Euler
 
 namespace ClockBarrier.Euler
 
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
 /-- Complete definition or proved helper: `ClockBarrier.Euler.axisClockBlock`. -/
 def axisClockBlock (Φ : E₃ → E₃) (J : {j : ℝ // 0 < j})
     (z : ℝ) (L ℓ : {r : ℝ // 0 < r}) (k n : ℤ) : Set E₃ :=
@@ -87,6 +103,8 @@ def axisClockBlock (Φ : E₃ → E₃) (J : {j : ℝ // 0 < j})
 end ClockBarrier.Euler
 
 namespace ClockBarrier.Euler
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 /-- Complete definition or proved helper: `ClockBarrier.Euler.vorticity`. -/
 noncomputable def vorticity (u : E₃ → E₃)
@@ -101,6 +119,9 @@ end ClockBarrier.Euler
 
 namespace ClockBarrier.Geometry
 
+section
+attribute [local instance 1100] IsModuleTopology.toContinuousSMul
+
 /-- Complete definition or proved helper: `ClockBarrier.Geometry.hasDerivAt_component_line`. -/
 theorem hasDerivAt_component_line
     {u : E₃ → E₃} {A : E₃ →L[ℝ] E₃} {x : E₃}
@@ -111,6 +132,8 @@ theorem hasDerivAt_component_line
   have hx : HasFDerivAt u A (x + (0 : ℝ) • v) := by simpa only [zero_smul, add_zero] using hu
   exact (EuclideanSpace.proj (𝕜 := ℝ) j).hasFDerivAt.comp_hasDerivAt 0
     (hx.comp_hasDerivAt 0 hline)
+
+end
 
 end ClockBarrier.Geometry
 
@@ -132,6 +155,12 @@ end ClockBarrier.Euler
 
 namespace ClockBarrier.Geometry
 
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
+section
+attribute [local instance 1100] IsSimpleModule.instIsNoetherian
+attribute [-simp] Real.ringHom_apply
+
 /-- Complete definition or proved helper: `ClockBarrier.Geometry.curlLinearMap`. -/
 noncomputable def curlLinearMap : (E₃ →L[ℝ] E₃) →L[ℝ] E₃ :=
   ({ toFun := fun A =>
@@ -147,9 +176,13 @@ noncomputable def curlLinearMap : (E₃ →L[ℝ] E₃) →L[ℝ] E₃ :=
        ext i
        fin_cases i <;> simp [mul_sub] } : (E₃ →L[ℝ] E₃) →ₗ[ℝ] E₃).toContinuousLinearMap
 
+end
+
 end ClockBarrier.Geometry
 
 namespace ClockBarrier.Euler
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
 
 /-- Complete definition or proved helper: `ClockBarrier.Euler.axis_coherent_on`. -/
 def axis_coherent_on (α : ℝ≥0) (T : ℝ) (u : ℝ → E₃ →ᵇ E₃) : Prop :=
@@ -205,6 +238,11 @@ def axis_coherent_on (α : ℝ≥0) (T : ℝ) (u : ℝ → E₃ →ᵇ E₃) : P
 end ClockBarrier.Euler
 
 namespace ClockBarrier.Euler
+
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
+section
+attribute [local instance 1100] ConditionallyCompletePartialOrderSup.toSupSet
 
 /-- Complete definition or proved helper: `ClockBarrier.Euler.general_coherent_on`. -/
 def general_coherent_on (α : ℝ≥0) (T : ℝ) (u : ℝ → E₃ →ᵇ E₃) : Prop :=
@@ -281,6 +319,8 @@ def general_coherent_on (α : ℝ≥0) (T : ℝ) (u : ℝ → E₃ →ᵇ E₃) 
                   ‖Φ t a - Φ t aStar‖ ^ 3)) ≤ ENNReal.ofReal (BR t)) ∧
           ∀ t ∈ Ico 0 T, ∀ aStar : E₃, σ t aStar 0 / σ t aStar 1 ≤ K.val
 
+end
+
 end ClockBarrier.Euler
 
 namespace ClockBarrier.Euler
@@ -324,6 +364,9 @@ end ClockBarrier.Euler
 
 namespace ClockBarrier.Euler
 
+section
+attribute [local instance 1100] IsModuleTopology.toContinuousSMul
+
 /-- Challenge statement: `ClockBarrier.Euler.smallest_singularValue_evolution`. -/
 theorem smallest_singularValue_evolution
     {α : ℝ≥0} {T : ℝ} {u : ℝ → E₃ →ᵇ E₃} {p : ℝ → E₃ → ℝ}
@@ -340,6 +383,8 @@ theorem smallest_singularValue_evolution
       F t ((F t).adjoint e) = ν t ^ 2 • e ∧ r = ⟪e, S e⟫_ℝ}
     IsLeast G (sInf G) ∧ HasDerivWithinAt ν (ν t * sInf G) (Ici t) t := by
   sorry
+
+end
 
 end ClockBarrier.Euler
 

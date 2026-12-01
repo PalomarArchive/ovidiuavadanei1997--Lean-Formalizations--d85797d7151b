@@ -24,10 +24,19 @@ definitions are reached through the theorem types and their complete bodies
 must match. The small statement file does not assume flow properties, transport,
 estimates, local existence or continuation that belong in the proofs.
 
-The Challenge has 456 physical lines and is below the 100 KiB limit. It exceeds
+The Challenge has 501 physical lines and is below the 100 KiB limit. It exceeds
 Palomar's 300-line review-warning threshold; the complete coherence predicates
 are included to make the mathematical meaning visible. One configuration covers
 all nine theorems, so this is one proposed registry entry.
+
+The Challenge reproduces the production modules' elaboration context with local
+priorities for existing Mathlib instances and a local simplifier adjustment.
+At the original definition-module boundaries it clears only Lean's transient
+auxiliary-proof reuse cache, so generated helper names also agree. These setup
+commands leave the literal mathematical declarations and helper proofs unchanged;
+all generated declarations still undergo ordinary kernel checking. No definition
+body is exempted from the comparison. This matters because Comparator checks
+exported terms and their dependencies more strictly than Lean definitional equality.
 
 ## Run locally on Linux
 

@@ -859,7 +859,7 @@
   "files": {
     ".gitignore": "0b1fb0389810655aee52236607f9e936291b0bb13dbb58a4e9f27f4734ce3124",
     "CITATION.cff": "e4437bf1a998546fdf63f06ba9f0858ad0ca0ed3b3330b5b1fc402bc3e9a0354",
-    "Challenge.lean": "c95bd125604959d18cdaf2ea1c5b51403d89606dde0be27a571d59005f7d8482",
+    "Challenge.lean": "59a0d6c684a747d83541cd52aa4bc3fc4430a3629d26595e01ccf27eb72c4c75",
     "ClockBarrier.lean": "831608db8bf107854e98000854b8fd95bffebc3633640e0dfca70fa1eff98f44",
     "ClockBarrier/Analysis/ACComparison.lean": "e5d42aa945aec5c31168ac0d98990e1bfd1b37bc3286233c9b1ef3e625f12827",
     "ClockBarrier/Analysis/AffineScalarField.lean": "7e5c5ec1be9737cbe2f9c9297c7817c097fdb488b68438323caaef7e1a38dcc2",
@@ -1272,7 +1272,7 @@
     "THEOREM_GUIDE.md": "16250872ae9b5ce46afecb249cbd83d1453d9f31af84f9fd1ee86d2ff836aa18",
     "comparator.json": "6aad2c5e1573921de1aa69cf0a93d933855d586eef552ac1a75646fbd6f6e2d0",
     "docs/ERRATA-AND-DEVIATIONS.md": "67983d28930b97b45ce3a61d5ea319aaaa9dd06c2e3c405a242b4fdf90397a95",
-    "docs/PALOMAR.md": "b47d3c4abd254bf304c9a9597fb2e86aba4117941d7da811c18bb3e1247b9701",
+    "docs/PALOMAR.md": "4a928dc600d9471f6d3a4c2c8a21b87721c1422f003d2980b5b7b7c7ef3b818f",
     "docs/THIRD-PARTY.md": "ee0727f87efc886b0df492d8967419278b5e3bff2a8052b355dd1f2d70ca4dfb",
     "docs/VERIFICATION.md": "ba6f7333961e0721752c73c1839fc713c2f5bdd8db6cc763ce674e07fece4501",
     "formalization.yaml": "5fb5916c0fb6200fe8c909591fd7b04ba708067e31ca39419a69c508b8171eef",
